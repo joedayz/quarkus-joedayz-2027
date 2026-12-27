@@ -7,8 +7,6 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.NotFoundException;
 
-import io.quarkus.logging.Log;
-
 @Path( "/expenses" )
 public class ExpensesResource {
 
@@ -18,13 +16,10 @@ public class ExpensesResource {
     @GET
     @Path( "/{name}" )
     public Expense getByName( @PathParam( "name" ) String name ) {
-        Log.debug( "Getting expense by name: " + name );
         try {
             return expenses.getByName( name );
         } catch( ExpenseNotFoundException e ) {
-            var message = e.getMessage();
-            Log.error( message );
-            throw new NotFoundException( message );
+            throw new NotFoundException( e.getMessage() );
         }
     }
 

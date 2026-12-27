@@ -129,7 +129,66 @@ quarkus.oidc.credentials.secret=secret
 quarkus.security.jaxrs.deny-unannotated-endpoints=true
 ```
 
-### 2.3 Verificar la Configuración del Realm
+### 2.3 Proteger los Endpoints
+
+Anota los métodos de `ExpenseResource` con `@RolesAllowed` (paquete `jakarta.annotation.security`) según esta tabla:
+
+| Método | Rol |
+|--------|-----|
+| `list()` | `read` |
+| `create()` | `modify` |
+| `update()` | `modify` |
+| `delete()` | `delete` |
+
+Por ejemplo:
+
+```java
+@GET
+@RolesAllowed( "read" )
+public List<Expense> list() {
+    return Expense.listAll();
+}
+```
+
+### 2.4 Crear el Endpoint OIDC
+
+Crea la clase `com.joedayz.training.oidc.OidcResource`, que devuelve los roles del usuario autenticado:
+
+```java
+package com.joedayz.training.oidc;
+
+import java.util.Set;
+
+import org.jboss.resteasy.reactive.NoCache;
+
+import io.quarkus.security.identity.SecurityIdentity;
+import jakarta.annotation.security.PermitAll;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+
+@Path( "/oidc" )
+@Produces( MediaType.APPLICATION_JSON )
+public class OidcResource {
+
+    @Inject
+    SecurityIdentity securityIdentity;
+
+    @GET
+    @NoCache
+    @PermitAll
+    public User me() {
+        return new User( securityIdentity.getRoles() );
+    }
+
+    public record User( Set<String> roles ) {
+    }
+}
+```
+
+### 2.5 Verificar la Configuración del Realm
 
 El archivo `realm.json` ya está configurado con:
 

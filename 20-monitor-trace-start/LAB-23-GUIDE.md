@@ -15,7 +15,7 @@ Los tres microservicios exponen su propia API REST. Una sola llamada del cliente
 
 ## Prerrequisitos
 
-- Java JDK 11 o superior
+- Java 25 o superior
 - Maven 3.6 o superior
 - Docker o Podman instalado
 - Editor de código favorito

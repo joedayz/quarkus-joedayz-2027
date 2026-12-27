@@ -9,12 +9,12 @@ import static org.hamcrest.CoreMatchers.is;
 @QuarkusTest
 class GreetingResourceTest {
     @Test
-    void testHelloEndpoint() {
+    void testAsyncEndpoint() {
         given()
-          .when().get("/hello")
+          .when().get("/async")
           .then()
              .statusCode(200)
-             .body(is("Hello from Quarkus REST"));
+             .body(is("Async response from virtual thread\n"));
     }
 
 }

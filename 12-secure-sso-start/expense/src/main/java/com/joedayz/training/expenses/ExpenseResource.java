@@ -3,7 +3,6 @@ package com.joedayz.training.expenses;
 import java.util.List;
 import java.util.UUID;
 
-import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.BadRequestException;
@@ -21,8 +20,8 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import io.quarkus.security.identity.SecurityIdentity;
 
+// TODO: Exigir los roles "read", "modify" y "delete" segun la operacion
 @Path( "/expense" )
 @Consumes( MediaType.APPLICATION_JSON )
 @Produces( MediaType.APPLICATION_JSON )
@@ -31,18 +30,13 @@ public class ExpenseResource {
     @Inject
     ExpenseValidator validator;
 
-    @Inject
-    SecurityIdentity identity;
-
     @GET
-    @RolesAllowed( "read" )
     public List<Expense> list() {
         return Expense.listAll();
     }
 
     @POST
     @Transactional
-    @RolesAllowed( "modify" )
     public Expense create( final Expense expense ) {
         Expense newExpense = Expense.of( expense.name, expense.paymentMethod, expense.amount.toString() );
 
@@ -62,7 +56,6 @@ public class ExpenseResource {
     @DELETE
     @Path( "{uuid}" )
     @Transactional
-    @RolesAllowed( "delete" )
     public List<Expense> delete( @PathParam( "uuid" ) final UUID uuid ) {
         long numExpensesDeleted = Expense.delete( "uuid", uuid );
 
@@ -75,7 +68,6 @@ public class ExpenseResource {
 
     @PUT
     @Transactional
-    @RolesAllowed( "modify" )
     public void update( final Expense expense ) {
         if ( expense.uuid != null )
             Expense.update( expense );

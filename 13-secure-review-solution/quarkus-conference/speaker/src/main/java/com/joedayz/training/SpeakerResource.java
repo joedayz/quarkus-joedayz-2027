@@ -43,8 +43,8 @@ public class SpeakerResource {
     }
 
     @POST
-    @Transactional
     @RolesAllowed("modify")
+    @Transactional
     public Speaker insert(Speaker speaker) {
         speaker.uuid=generator.generate();
         speaker.persist();
@@ -60,8 +60,8 @@ public class SpeakerResource {
 
     @PUT
     @Transactional
-    @Path("/{uuid}")
     @RolesAllowed("modify")
+    @Path("/{uuid}")
     public Speaker update(@PathParam("uuid") String uuid, Speaker speaker) {
         if (null==uuid || null==Speaker.find("uuid", uuid)) {
             throw new NotFoundException();

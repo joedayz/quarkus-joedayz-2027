@@ -11,7 +11,7 @@ public class MonitorResourceTest {
     @Test
     public void testHelloEndpoint() {
         given()
-                .when().get("/")
+                .when().get("/hello")
                 .then()
                 .statusCode(200);
     }

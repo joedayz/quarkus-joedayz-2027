@@ -1,14 +1,13 @@
 package com.joedayz.training.expense;
 
-import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 
 import java.util.List;
 
+// TODO: Restringir el acceso al rol ADMIN
 @Path( "/admin" )
-@RolesAllowed({"ADMIN"}) // Debe estar autenticado y tener el rol ADMIN para acceder a este recurso
 public class AdminResource {
 
     @Inject

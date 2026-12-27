@@ -260,7 +260,7 @@ Agrega las siguientes líneas al archivo `application.properties`:
 **Mac/Linux:**
 ```properties
 %dev.quarkus.log.file.enabled=true
-%dev.quarkus.log.file.path=$HOME/DO378/monitor-logging/dev.logs
+%dev.quarkus.log.file.path=${user.home}/DO378/monitor-logging/dev.logs
 %dev.quarkus.log.file.format=%d %-5p [%F] %m%n
 %dev.quarkus.log.file.rotation.rotate-on-boot=false
 ```
@@ -268,7 +268,7 @@ Agrega las siguientes líneas al archivo `application.properties`:
 **Windows:**
 ```properties
 %dev.quarkus.log.file.enabled=true
-%dev.quarkus.log.file.path=C:\\Users\\josed\\DO378\\monitor-logging\\dev.logs
+%dev.quarkus.log.file.path=${user.home}/DO378/monitor-logging/dev.logs
 %dev.quarkus.log.file.format=%d %-5p [%F] %m%n
 %dev.quarkus.log.file.rotation.rotate-on-boot=false
 ```
