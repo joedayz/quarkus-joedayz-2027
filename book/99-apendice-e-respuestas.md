@@ -51,3 +51,98 @@
 2. `@InjectMock` reemplaza el bean por uno sin comportamiento; `@InjectSpy` conserva el real y registra las llamadas.
 3. La aplicación corre en otro proceso, y la prueba no puede acceder a sus beans.
 4. Fallará con cualquier refactorización, aunque el resultado siga siendo correcto.
+
+## Capítulo 07
+
+1. 200 peticiones por segundo como máximo: 200 hilos entre 1 segundo por petición.
+2. Un `Uni` es una receta. Sin una suscripción, no se ejecuta.
+3. Bloquea el event loop y detiene a todas las peticiones que ese hilo atiende. Necesita `@Blocking`.
+4. La programación reactiva es una técnica dentro de un servicio. Un sistema reactivo es un diseño entre servicios basado
+   en mensajes.
+
+## Capítulo 08
+
+1. Muy poco: la consulta sigue bloqueando un hilo, y además puede bloquear el event loop.
+2. Un hilo atiende muchas peticiones a la vez, y una petición puede continuar en distintos momentos.
+3. `map` produce un `Uni` dentro de otro, y el interior no se suscribe. Hay que usar `flatMap`.
+4. Cuando los elementos llegan poco a poco o son demasiados para tenerlos juntos en memoria.
+
+## Capítulo 09
+
+1. Un evento describe un hecho pasado. El otro nombre expresa una orden, que es un comando.
+2. Tres instancias trabajan y dos quedan sin particiones asignadas.
+3. Sumar dos veces si el mensaje se repite. Se evita guardando el id del evento en la misma transacción y descartando los
+   ya procesados.
+4. Outbox.
+
+## Capítulo 11
+
+1. Puede verlos, porque el contenido no está cifrado. No puede cambiarlos sin invalidar la firma.
+2. 401 para el caducado y 403 para el que no tiene el rol.
+3. Cualquier usuario puede escribir el nombre de otro. La identidad debe salir del token.
+4. El token seguirá siendo válido hasta que caduque. Por eso conviene que duren minutos.
+
+## Capítulo 12
+
+1. Client Credentials para el proceso nocturno. Authorization Code con PKCE para la aplicación web.
+2. Está destinado a la aplicación cliente, para saber quién es el usuario. A los servicios se les envía el *access token*.
+3. Nada visible: obtiene las claves nuevas de la dirección que publica Keycloak.
+4. Alguien podría suplantar al servidor de identidad y emitir tokens válidos para tu servicio. Además, lo provisional
+   suele quedarse.
+
+## Capítulo 14
+
+1. Las bibliotecas cambian poco. Su capa se reutiliza y solo se reconstruye la de tu código.
+2. El Deployment mantiene los pods en marcha; el Service les da un nombre y una dirección estables.
+3. `kubectl describe pod` y `kubectl logs --previous`.
+4. No. Base64 es una codificación, y cualquiera puede revertirla.
+
+## Capítulo 15
+
+1. Los clientes esperan y acumulan recursos ocupados, hasta que ellos también dejan de responder.
+2. Nueve: 3 intentos de A por 3 intentos de B.
+3. Circuit breaker, para no insistir, y un fallback que muestre la página sin recomendaciones.
+4. No directamente, porque pudo haberse cobrado. Primero consulta su estado, o usa un identificador único de operación.
+
+## Capítulo 16
+
+1. Liveness, UP. Readiness, DOWN.
+2. Liveness empezaría a fallar antes de que termine de arrancar y el contenedor se reiniciaría en bucle.
+3. Un solo fallo puede retirar del tráfico a toda la cadena de servicios.
+4. Errores o conexiones rechazadas, porque llegan peticiones a pods que aún no pueden atenderlas.
+
+## Capítulo 18
+
+1. `INFO` o `DEBUG` para la contraseña errónea, aunque conviene contarla en una métrica. `ERROR` para la base de datos.
+2. El disco se pierde con el contenedor, y nadie recoge ese archivo.
+3. Permite reunir los mensajes de todos los servicios sobre una misma petición.
+4. Escribe la contraseña en el log.
+
+## Capítulo 19
+
+1. Gauge para las conexiones; contador para los pagos rechazados.
+2. Una serie por usuario, lo que agota la memoria de Prometheus.
+3. Los percentiles, como p95 y p99.
+4. Describe una causa posible, no un efecto en el usuario. La CPU puede estar alta y el servicio, bien.
+
+## Capítulo 20
+
+1. No en el trabajo propio de ese span, que solo ocupa 20 ms, sino en sus hijos.
+2. Cada servicio decide por su cuenta, y unos guardan su parte y otros no.
+3. Que el puerto y el protocolo OTLP coincidan.
+4. Un span es un registro individual. En una métrica, cada valor distinto crea una serie nueva.
+
+## Capítulo 23
+
+1. No. Mejoran la capacidad de atender peticiones simultáneas, no la duración de cada una.
+2. Los virtual threads son baratos y no conviene reutilizarlos. Lo que se quiere limitar es el acceso al recurso.
+3. No. Es trabajo de CPU, sin esperas que aprovechar.
+4. Al proveedor de precios, que nunca recibía más de 10 llamadas simultáneas.
+
+## Capítulo 25
+
+1. Para distinguir los fallos que ya existían de los que causa la migración.
+2. La versión de Java, los Dockerfile, las imágenes de base de datos, las propiedades con prefijo de perfil y la
+   documentación.
+3. Por ejemplo: leer los avisos del arranque, llamar a cada endpoint y confirmar que llegan las trazas y las métricas.
+4. El error de compilación se ve de inmediato. La propiedad ignorada cambia el comportamiento sin que nadie lo note.

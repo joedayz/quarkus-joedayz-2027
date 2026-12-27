@@ -11,7 +11,7 @@
 **Estructura de cada capítulo**: objetivos, problema que resuelve, lecciones, errores frecuentes, resumen,
 preguntas de repaso y enlace al laboratorio (`start` y `solution`).
 
-**Capítulos escritos**: 00 a 06.
+**Capítulos escritos**: 00 a 23, 25 y 30. Pendientes: 24 y 26 a 29, dedicados a la IA.
 
 ## Vista general
 
@@ -325,7 +325,7 @@ preguntas de repaso y enlace al laboratorio (`start` y `solution`).
 
 ## Apéndices
 
-- A. Guía de migración de Quarkus 3.40 a 4.0 aplicada a este repositorio
+- A. Migración de Quarkus 3.40 a 4.0: desarrollada en el capítulo 25
 - B. Comandos esenciales de Maven, Podman, Docker y `kubectl`
 - C. Guía de Ollama
 - D. Glosario
