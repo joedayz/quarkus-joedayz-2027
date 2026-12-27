@@ -139,6 +139,14 @@
 3. No. Es trabajo de CPU, sin esperas que aprovechar.
 4. Al proveedor de precios, que nunca recibía más de 10 llamadas simultáneas.
 
+## Capítulo 24
+
+1. No necesariamente. El modelo genera lo más probable, no lo verificado. Hay que darle la fuente y una salida ante la
+   duda.
+2. Porque cada llamada es independiente y nadie reenvía los mensajes anteriores.
+3. No cabrían en el contexto, y se pagarían en cada pregunta. Hay que buscar primero los relevantes.
+4. Un error parecería una respuesta válida, y podría revelar detalles internos.
+
 ## Capítulo 25
 
 1. Para distinguir los fallos que ya existían de los que causa la migración.
@@ -146,3 +154,32 @@
    documentación.
 3. Por ejemplo: leer los avisos del arranque, llamar a cada endpoint y confirmar que llegan las trazas y las métricas.
 4. El error de compilación se ve de inmediato. La propiedad ignorada cambia el comportamiento sin que nadie lo note.
+
+## Capítulo 26
+
+1. Tu aplicación. El modelo solo pide que se ejecute, con unos argumentos.
+2. Porque en cada mensaje se reenvían los anteriores, y se pagan como entrada.
+3. Por el log de la petición. Si el dato viaja en ella, revisa si el prompt impide usarlo.
+4. Que el modelo real responda bien, o que decida usar la herramienta.
+
+## Capítulo 27
+
+1. No. Es un dato exacto y cambiante: conviene una herramienta que consulte la base de datos.
+2. Los fragmentos recuperados. Si el correcto no está, el problema no es el prompt.
+3. Cada modelo representa el significado a su manera, y sus vectores no son comparables.
+4. Porque hay preguntas sin respuesta que puntúan más que otras que sí la tienen.
+5. Al buscar, con un filtro según el usuario, antes de que el texto llegue al modelo.
+
+## Capítulo 28
+
+1. Flujo. Los pasos se conocen de antemano y no hay nada que decidir.
+2. Porque solo publica funciones Java. El modelo lo usa el cliente.
+3. Porque un prompt puede ignorarse o manipularse. Sin la herramienta, la acción es imposible.
+4. Recibes sus descripciones y resultados en tu modelo, y tus datos pueden acabar en él.
+
+## Capítulo 29
+
+1. No. Siempre hay otra forma de escribirlas. Lo importante es limitar lo que podrían conseguir.
+2. Repetirla y leer los fallos. La variación es normal; si persiste, comprueba si cambió el modelo.
+3. Porque el proveedor funciona. Si contara, un usuario podría abrir el circuito para todos.
+4. Por ejemplo: el falso positivo del guardrail de salida y el error propio que ocultaba el *fallback*.

@@ -6,12 +6,11 @@
 
 - **Teoría**: desarrolla los conceptos de la sesión y termina en su laboratorio.
 - **Práctica**: capítulo breve que integra lo aprendido en la parte (sesiones `*-review`).
-- **Nuevo**: el laboratorio todavía no existe en el repositorio.
 
 **Estructura de cada capítulo**: objetivos, problema que resuelve, lecciones, errores frecuentes, resumen,
 preguntas de repaso y enlace al laboratorio (`start` y `solution`).
 
-**Capítulos escritos**: 00 a 23, 25 y 30. Pendientes: 24 y 26 a 29, dedicados a la IA.
+**Estado**: los capítulos 00 a 30 y los apéndices B a E están escritos.
 
 ## Vista general
 
@@ -276,7 +275,7 @@ preguntas de repaso y enlace al laboratorio (`start` y `solution`).
 - 25.5 Primer contacto con LangChain4j y MCP
 
 ### Capítulo 26. Servicios de IA con LangChain4j
-*Teoría. Nuevo. Sesión propuesta: `26-ai-langchain4j`*
+*Teoría. Sesión: `26-ai-langchain4j`*
 
 - 26.1 De la llamada HTTP al AI Service con `@RegisterAiService`
 - 26.2 Mensajes de sistema y de usuario; plantillas
@@ -286,7 +285,7 @@ preguntas de repaso y enlace al laboratorio (`start` y `solution`).
 - 26.6 Respuestas en streaming y pruebas
 
 ### Capítulo 27. RAG con PostgreSQL y pgvector
-*Teoría. Nuevo. Sesión propuesta: `27-ai-rag-pgvector`*
+*Teoría. Sesión: `27-ai-rag-pgvector`*
 
 - 27.1 Límites de un LLM y cuándo usar RAG
 - 27.2 Embeddings y búsqueda por similitud
@@ -295,7 +294,7 @@ preguntas de repaso y enlace al laboratorio (`start` y `solution`).
 - 27.5 Mejorar resultados: filtros, búsqueda híbrida y reranking
 
 ### Capítulo 28. Agentes y Model Context Protocol
-*Teoría. Nuevo. Sesión propuesta: `28-ai-agents-mcp`*
+*Teoría. Sesión: `28-ai-agents-mcp`*
 
 - 28.1 Flujos de trabajo frente a agentes
 - 28.2 Patrones: secuencial, paralelo, enrutador y supervisor
@@ -305,7 +304,7 @@ preguntas de repaso y enlace al laboratorio (`start` y `solution`).
 - 28.6 Permisos, límites y aprobación humana
 
 ### Capítulo 29. IA en producción
-*Teoría. Nuevo. Sesión propuesta: `29-ai-production`*
+*Teoría. Sesión: `29-ai-production`*
 
 - 29.1 Guardrails de entrada y de salida
 - 29.2 Prompt injection y otros riesgos (OWASP para LLM)
@@ -327,6 +326,6 @@ preguntas de repaso y enlace al laboratorio (`start` y `solution`).
 
 - A. Migración de Quarkus 3.40 a 4.0: desarrollada en el capítulo 25
 - B. Comandos esenciales de Maven, Podman, Docker y `kubectl`
-- C. Guía de Ollama
+- C. Usar Ollama en lugar de OpenAI
 - D. Glosario
 - E. Respuestas a las preguntas de repaso

@@ -11,6 +11,7 @@ Repo del curso **Microservicios cloud-native con Quarkus en AWS**, de JoeDayz Ac
   - `22-student-management-api-*`: mini‑proyecto integrador (Student Management API).
   - `23-async-virtual-threads-*`: microservicios asíncronos usando virtual threads.
   - `24-aws-genai-bedrock`: integración de Quarkus con AWS Bedrock (módulo inspiración IA).
+  - `26-ai-langchain4j-*` a `29-ai-production-*`: ruta de IA con LangChain4j y OpenAI.
   - `25-whats-new-quarkus`: novedades de Quarkus 3.34 → 3.40 (eviction por peso en cache L2, Quarkus MCP Server, Quarkus LangChain4j sobre Bedrock, y resumen del resto de releases).
 
 ## Módulos vs proyectos
@@ -47,12 +48,19 @@ Repo del curso **Microservicios cloud-native con Quarkus en AWS**, de JoeDayz Ac
 - **Módulo 8 – Novedades de Quarkus (opcional, actualización de plataforma)**
   - `25-whats-new-quarkus`: demo de la eviction por peso en la cache L2 (3.38), Quarkus MCP Server y Quarkus LangChain4j sobre Bedrock, más un resumen con enlaces del resto de novedades 3.34 → 3.39.
 
+- **Módulo 9 – IA con Quarkus y LangChain4j**
+  - Asistentes, memoria, herramientas y salida estructurada → `26-ai-langchain4j-*`.
+  - RAG con PostgreSQL y pgvector → `27-ai-rag-pgvector-*`.
+  - Agentes y Model Context Protocol → `28-ai-agents-mcp-*`.
+  - Guardrails, evaluación, métricas y resiliencia → `29-ai-production-*`.
+
 ## Cómo ejecutar los proyectos
 
 - **Requisitos generales**
   - Java 25 instalado.
   - Maven 3.8+.
-  - Docker (recomendado para bases de datos y herramientas de observabilidad).
+  - Docker o Podman (recomendado para bases de datos y herramientas de observabilidad).
+  - Para los laboratorios 26 a 29: una clave de OpenAI en la variable de entorno `OPENAI_API_KEY`, con un límite de gasto. Nunca la guardes en el repositorio. Sus tests no la necesitan.
 
 - **Ejecutar un laboratorio**
   - Entrar al directorio del proyecto, por ejemplo:
