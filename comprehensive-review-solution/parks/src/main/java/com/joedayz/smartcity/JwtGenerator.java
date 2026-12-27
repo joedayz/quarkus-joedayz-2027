@@ -1,4 +1,4 @@
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
 
 import io.smallrye.jwt.build.Jwt;

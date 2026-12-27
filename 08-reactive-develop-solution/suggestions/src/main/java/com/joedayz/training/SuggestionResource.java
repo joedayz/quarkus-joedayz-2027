@@ -25,6 +25,7 @@ public class SuggestionResource {
     }
 
     @DELETE
+    @WithTransaction
     public Uni<Long> deleteAll() {
         return Suggestion.deleteAll();
     }

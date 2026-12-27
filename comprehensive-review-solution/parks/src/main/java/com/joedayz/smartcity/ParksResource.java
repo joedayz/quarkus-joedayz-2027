@@ -1,5 +1,6 @@
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
+import io.smallrye.common.annotation.Blocking;
 import io.smallrye.mutiny.Uni;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
@@ -47,6 +48,7 @@ public class ParksResource {
 
     @POST
     @Path("/{id}/weathercheck")
+    @Blocking
     @Transactional
     public Uni<Void> checkWeather(@PathParam("id") Long id) {
         return Park

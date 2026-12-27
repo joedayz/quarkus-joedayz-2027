@@ -1,4 +1,4 @@
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
 
 import java.util.List;
@@ -9,10 +9,10 @@ import jakarta.inject.Inject;
 
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
-import com.redhat.smartcity.weather.WeatherService;
-import com.redhat.smartcity.weather.WeatherWarning;
-import com.redhat.smartcity.weather.WeatherWarningLevel;
-import com.redhat.smartcity.weather.WeatherWarningType;
+import com.joedayz.smartcity.weather.WeatherService;
+import com.joedayz.smartcity.weather.WeatherWarning;
+import com.joedayz.smartcity.weather.WeatherWarningLevel;
+import com.joedayz.smartcity.weather.WeatherWarningType;
 
 import io.quarkus.logging.Log;
 

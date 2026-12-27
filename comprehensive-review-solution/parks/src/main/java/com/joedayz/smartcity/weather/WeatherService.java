@@ -1,4 +1,4 @@
-package com.redhat.smartcity.weather;
+package com.joedayz.smartcity.weather;
 
 import io.smallrye.mutiny.Uni;
 import jakarta.ws.rs.GET;

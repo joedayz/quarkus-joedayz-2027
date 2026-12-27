@@ -1,4 +1,4 @@
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
 import java.util.List;
 import java.util.concurrent.CompletionStage;
@@ -10,7 +10,7 @@ import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
 import org.eclipse.microprofile.reactive.messaging.Incoming;
 import org.eclipse.microprofile.reactive.messaging.Message;
-import com.redhat.smartcity.weather.WeatherWarning;
+import com.joedayz.smartcity.weather.WeatherWarning;
 import io.quarkus.logging.Log;
 
 @jakarta.enterprise.context.ApplicationScoped

@@ -159,7 +159,7 @@ mvn test
 [INFO]
 [ERROR] /.../SpeakerResourceTest.java: [25,9] cannot find symbol
 symbol: variable idGenerator
-location: class com.redhat.training.speaker.SpeakerResourceTest
+location: class com.joedayz.training.speaker.SpeakerResourceTest
 [INFO] 1 error
 [INFO]
 [INFO] BUILD FAILURE

@@ -1,4 +1,4 @@
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.Entity;

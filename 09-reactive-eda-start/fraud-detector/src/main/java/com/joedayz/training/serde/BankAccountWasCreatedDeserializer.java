@@ -1,7 +1,7 @@
 package com.joedayz.training.serde;
 
 
-import com.redhat.training.event.BankAccountWasCreated;
+import com.joedayz.training.event.BankAccountWasCreated;
 import io.quarkus.kafka.client.serialization.ObjectMapperDeserializer;
 
 public class BankAccountWasCreatedDeserializer

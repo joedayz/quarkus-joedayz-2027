@@ -50,7 +50,7 @@ Asegúrate de que el proyecto incluya todas estas extensiones:
 
 Antes de ejecutar, verifica:
 
-1. **Claves JWT:** Los archivos `privateKey.pem` y `publicKey.pem` deben existir en `src/main/resources/`
+1. **Claves JWT:** En dev y test no hacen falta. En `prod`, define `JWT_PRIVATE_KEY` y `JWT_PUBLIC_KEY`
 2. **Base de Datos:** El archivo `import.sql` debe tener `status = 0` para parques abiertos
 3. **Entidad Park:** Debe incluir el campo `size` de tipo `Integer`
 4. **Cliente REST:** Debe tener `quarkus-rest-client-jackson` en las dependencias
@@ -163,7 +163,7 @@ Debes desarrollar la lógica requerida en el servicio parks para leer alertas de
 - El ejercicio te proporciona el código fuente de la clase `WeatherWarning`. No necesitas desarrollar esta clase desde cero en el servicio parks para consumir alertas meteorológicas. En su lugar, copia el contenido del directorio `~/comprehensive-review-start/materials/weather/` al servicio parks.
 - Al crear el proyecto Quarkus para el servicio parks, asegúrate de que el proyecto use las extensiones requeridas para ORM, PostgreSQL, APIs HTTP Reactivas, clientes HTTP Reactivos y soporte JSON.
 - Usa la siguiente versión de Red Hat build of Quarkus: **3.26.0** (o la versión más reciente disponible).
-- Agrupa el código de tu proyecto Quarkus parks bajo un paquete Java llamado `com.redhat.smartcity`. Esto es necesario para que los scripts de evaluación pasen.
+- Agrupa el código de tu proyecto Quarkus parks bajo un paquete Java llamado `com.joedayz.smartcity`. Esto es necesario para que los scripts de evaluación pasen.
 - El servicio parks debe escuchar en el puerto **8080**.
 - El servicio parks debe tener acceso a una base de datos PostgreSQL llamada `parks` que contiene entidades `Park`. Debes definir una entidad `Park` de la siguiente manera:
 
@@ -198,15 +198,13 @@ El frontend `parks-dashboard` usa estos endpoints.
 - El servicio parks debe habilitar acceso cross-origin para permitir solicitudes desde el frontend `parks-dashboard`.
 - El servicio parks debe exponer la especificación OpenAPI y los endpoints de Swagger UI. El servicio debe exponer el endpoint `/q/openapi`.
 - La especificación OpenAPI del servicio parks debe incluir anotaciones. Al menos, establece el título de la API, y el resumen y descripción para cada endpoint REST.
-- El servicio parks debe incluir una prueba que verifique que el endpoint `GET /parks` devuelve una lista no vacía de parques. Crea la prueba en la clase `com.redhat.smartcity.ParksResourceTest`. Puedes usar matchers de Hamcrest, como `not` y `emptyArray` para validar esta condición.
+- El servicio parks debe incluir una prueba que verifique que el endpoint `GET /parks` devuelve una lista no vacía de parques. Crea la prueba en la clase `com.joedayz.smartcity.ParksResourceTest`. Puedes usar matchers de Hamcrest, como `not` y `emptyArray` para validar esta condición.
 
 Asegúrate de ejecutar `mvn test`. El script de evaluación verifica que el informe de pruebas de Maven Surefire no contenga errores o fallos.
 
 - El servicio parks debe exponer el endpoint `/q/health`, que debe incluir una verificación de salud por defecto.
 - El servicio parks debe restringir el acceso al endpoint `PUT /parks`. Usa autenticación y autorización basada en JWT para permitir solo a usuarios con el rol `Admin` actualizar parques.
 - No necesitas desarrollar el flujo de autenticación y endpoints desde cero. En su lugar, usa los archivos proporcionados `AuthResource.java` y `UserService.java` del directorio `~/comprehensive-review-start/materials/auth/`. El `AuthResource` requiere que implementes un bean `JWTGenerator` que incluya un método `generateForUser(String username)`.
-
-**Nota:** Si el ejercicio proporciona archivos `.pem` para JWT, cópialos al servicio parks y actualiza el archivo `application.properties` para activar la generación de JSON Web Token (JWT).
 
 - Asume que solo existe un usuario. El nombre de usuario es `admin` y la contraseña es `redhat`. El JWT generado debe contener, al menos, el claim `upn`, que incluye el nombre de usuario. Este usuario debe ser parte de los grupos de roles `User` y `Admin`.
 - El endpoint `POST /parks/{id}/weathercheck` del servicio parks debe verificar si hay alertas meteorológicas activas para el parque identificado por `id`. Si hay alertas meteorológicas severas (nivel Orange o Red) de tipo Storm, Rain, Snow o Wind, el servicio debe cerrar el parque automáticamente. El ejercicio te proporciona la clase `ParkGuard.java` en el directorio `~/comprehensive-review-start/materials/` que contiene la lógica para evaluar alertas meteorológicas.
@@ -215,26 +213,28 @@ Asegúrate de ejecutar `mvn test`. El script de evaluación verifica que el info
 
 ### Paso 1: Crear el Proyecto Quarkus Parks
 
-1.1. Crea un nuevo proyecto Quarkus usando el Quarkus CLI o el sitio web de Quarkus.
+1.1. La carpeta `parks` ya contiene un proyecto vacío con las extensiones necesarias, así que puedes pasar al paso 1.2.
+
+Si prefieres crearlo desde cero, elimina esa carpeta y usa uno de estos comandos:
 
 **Usando Quarkus CLI (Linux/Mac):**
 ```bash
-quarkus create app com.redhat.smartcity:parks \
+quarkus create app com.joedayz.smartcity:parks \
   --extension=quarkus-hibernate-orm-panache,quarkus-jdbc-postgresql,quarkus-rest,quarkus-rest-jackson,quarkus-smallrye-openapi,quarkus-smallrye-health,quarkus-messaging-kafka,quarkus-rest-client,quarkus-rest-client-jackson,quarkus-smallrye-jwt-build,quarkus-smallrye-jwt,quarkus-smallrye-fault-tolerance \
   --no-code
 ```
 
 **Usando Quarkus CLI (Windows PowerShell):**
 ```powershell
-quarkus create app com.redhat.smartcity:parks `
+quarkus create app com.joedayz.smartcity:parks `
   --extension=quarkus-hibernate-orm-panache,quarkus-jdbc-postgresql,quarkus-rest,quarkus-rest-jackson,quarkus-smallrye-openapi,quarkus-smallrye-health,quarkus-messaging-kafka,quarkus-rest-client,quarkus-rest-client-jackson,quarkus-smallrye-jwt-build,quarkus-smallrye-jwt,quarkus-smallrye-fault-tolerance `
   --no-code
 ```
 
 **Usando Maven (Linux/Mac/Windows):**
 ```bash
-mvn io.quarkus.platform:quarkus-maven-plugin:3.26.0:create \
-  -DprojectGroupId=com.redhat.smartcity \
+mvn io.quarkus.platform:quarkus-maven-plugin:4.0.2.1:create \
+  -DprojectGroupId=com.joedayz.smartcity \
   -DprojectArtifactId=parks \
   -Dextensions="quarkus-hibernate-orm-panache,quarkus-jdbc-postgresql,quarkus-rest,quarkus-rest-jackson,quarkus-smallrye-openapi,quarkus-smallrye-health,quarkus-messaging-kafka,quarkus-rest-client,quarkus-rest-client-jackson,quarkus-smallrye-jwt-build,quarkus-smallrye-jwt,quarkus-smallrye-fault-tolerance" \
   -DnoCode
@@ -266,8 +266,6 @@ quarkus.datasource.devservices.image-name=postgres:17
 quarkus.hibernate-orm.schema-management.strategy=drop-and-create
 quarkus.hibernate-orm.log.sql=true
 
-# Si tienes acceso al registro de Red Hat:
-# quarkus.datasource.devservices.image-name=docker.io/library/postgres:17
 ```
 
 2.2. Copia el archivo `import.sql` al proyecto:
@@ -304,10 +302,10 @@ VALUES
 
 ### Paso 3: Crear la Entidad Park
 
-3.1. Crea la entidad `Park` en `src/main/java/com/redhat/smartcity/Park.java`:
+3.1. Crea la entidad `Park` en `src/main/java/com/joedayz/smartcity/Park.java`:
 
 ```java
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
 import jakarta.persistence.Entity;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
@@ -331,28 +329,28 @@ public class Park extends PanacheEntity {
 
 **Linux/Mac:**
 ```bash
-mkdir -p src/main/java/com/redhat/smartcity/weather
-cp ../materials/weather/*.java src/main/java/com/redhat/smartcity/weather/
+mkdir -p src/main/java/com/joedayz/smartcity/weather
+cp ../materials/weather/*.java src/main/java/com/joedayz/smartcity/weather/
 ```
 
 **Windows (PowerShell):**
 ```powershell
-New-Item -ItemType Directory -Force -Path src\main\java\com\redhat\smartcity\weather
-Copy-Item ..\materials\weather\*.java src\main\java\com\redhat\smartcity\weather\
+New-Item -ItemType Directory -Force -Path src\main\java\com\joedayz\smartcity\weather
+Copy-Item ..\materials\weather\*.java src\main\java\com\joedayz\smartcity\weather\
 ```
 
 **Windows (CMD):**
 ```cmd
-mkdir src\main\java\com\redhat\smartcity\weather
-copy ..\materials\weather\*.java src\main\java\com\redhat\smartcity\weather\
+mkdir src\main\java\com\joedayz\smartcity\weather
+copy ..\materials\weather\*.java src\main\java\com\joedayz\smartcity\weather\
 ```
 
 ### Paso 5: Crear el Recurso REST ParksResource
 
-5.1. Crea el recurso REST `ParksResource` en `src/main/java/com/redhat/smartcity/ParksResource.java`:
+5.1. Crea el recurso REST `ParksResource` en `src/main/java/com/joedayz/smartcity/ParksResource.java`:
 
 ```java
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.transaction.Transactional;
@@ -427,10 +425,10 @@ quarkus.smallrye-openapi.info-version=1.0.0
 
 ### Paso 7: Crear el Cliente REST WeatherService
 
-7.1. Crea la interfaz del cliente REST `WeatherService` en `src/main/java/com/redhat/smartcity/weather/WeatherService.java`:
+7.1. Crea la interfaz del cliente REST `WeatherService` en `src/main/java/com/joedayz/smartcity/weather/WeatherService.java`:
 
 ```java
-package com.redhat.smartcity.weather;
+package com.joedayz.smartcity.weather;
 
 import io.smallrye.mutiny.Uni;
 import jakarta.ws.rs.GET;
@@ -477,17 +475,17 @@ quarkus.rest-client.weather-api.read-timeout=10000
 
 **Linux/Mac:**
 ```bash
-cp ../materials/ParkGuard.java src/main/java/com/redhat/smartcity/
+cp ../materials/ParkGuard.java src/main/java/com/joedayz/smartcity/
 ```
 
 **Windows (PowerShell):**
 ```powershell
-Copy-Item ..\materials\ParkGuard.java src\main\java\com\redhat\smartcity\
+Copy-Item ..\materials\ParkGuard.java src\main\java\com\joedayz\smartcity\
 ```
 
 **Windows (CMD):**
 ```cmd
-copy ..\materials\ParkGuard.java src\main\java\com\redhat\smartcity\
+copy ..\materials\ParkGuard.java src\main\java\com\joedayz\smartcity\
 ```
 
 8.2. Actualiza `ParksResource` para usar `ParkGuard`:
@@ -516,23 +514,23 @@ public Response checkWeather(@PathParam("id") Long id) {
 
 **Linux/Mac:**
 ```bash
-cp ../materials/auth/*.java src/main/java/com/redhat/smartcity/
+cp ../materials/auth/*.java src/main/java/com/joedayz/smartcity/
 ```
 
 **Windows (PowerShell):**
 ```powershell
-Copy-Item ..\materials\auth\*.java src\main\java\com\redhat\smartcity\
+Copy-Item ..\materials\auth\*.java src\main\java\com\joedayz\smartcity\
 ```
 
 **Windows (CMD):**
 ```cmd
-copy ..\materials\auth\*.java src\main\java\com\redhat\smartcity\
+copy ..\materials\auth\*.java src\main\java\com\joedayz\smartcity\
 ```
 
-9.2. Crea el bean `JwtGenerator` en `src/main/java/com/redhat/smartcity/JwtGenerator.java`:
+9.2. Crea el bean `JwtGenerator` en `src/main/java/com/joedayz/smartcity/JwtGenerator.java`:
 
 ```java
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import org.eclipse.microprofile.jwt.Claims;
@@ -552,42 +550,27 @@ public class JwtGenerator {
 }
 ```
 
-9.3. Genera las claves JWT necesarias:
-
-**Linux/Mac:**
-```bash
-cd parks
-./generate-jwt-keys.sh
-```
-
-**Windows:**
-```cmd
-cd parks
-generate-jwt-keys.bat
-```
-
-**Nota:** Si los scripts no están disponibles, genera las claves manualmente:
-```bash
-cd src/main/resources
-openssl genpkey -algorithm RSA -out privateKey.pem -pkeyopt rsa_keygen_bits:2048
-openssl rsa -pubout -in privateKey.pem -out publicKey.pem
-```
-
-9.4. Configura JWT en `application.properties`:
+9.3. Configura JWT en `application.properties`:
 
 ```properties
-# JWT Configuration
-mp.jwt.verify.publickey.location=publicKey.pem
+# JWT: en dev y test, Quarkus genera un par de claves temporal
 mp.jwt.verify.issuer=https://example.com/issuer
-mp.jwt.verify.publickey.algorithm=RS256
-smallrye.jwt.sign.key.location=privateKey.pem
-smallrye.jwt.encrypt.key.location=publicKey.pem
+%prod.mp.jwt.verify.publickey.location=${JWT_PUBLIC_KEY}
+%prod.smallrye.jwt.sign.key.location=${JWT_PRIVATE_KEY}
 ```
 
-**Nota importante:** 
-- `mp.jwt.verify.publickey.location` debe ser `publicKey.pem` (NO `NONE`) para que la verificación de JWT funcione
-- Se agrega `mp.jwt.verify.publickey.algorithm=RS256` para especificar el algoritmo
-- Los archivos `privateKey.pem` y `publicKey.pem` deben estar en `src/main/resources/`
+En los modos dev y test no necesitas crear claves: Quarkus genera un par temporal en cada arranque. Por eso, los tokens dejan de ser válidos al reiniciar.
+
+9.4. Para ejecutar el artefacto empaquetado (perfil `prod`) sí necesitas claves. Créalas **fuera** del proyecto, para que no acaben en el repositorio ni en la imagen de contenedor:
+
+```bash
+mkdir -p ~/keys
+openssl genpkey -algorithm RSA -out ~/keys/privateKey.pem -pkeyopt rsa_keygen_bits:2048
+openssl rsa -pubout -in ~/keys/privateKey.pem -out ~/keys/publicKey.pem
+
+export JWT_PRIVATE_KEY=$HOME/keys/privateKey.pem
+export JWT_PUBLIC_KEY=$HOME/keys/publicKey.pem
+```
 
 9.5. Actualiza el `JwtGenerator` para incluir el issuer:
 
@@ -719,7 +702,7 @@ mvnw.cmd quarkus:add-extension -Dextension=quarkus-messaging-kafka
 11.2. Crea la clase `WeatherWarningsProcessor` para consumir alertas meteorológicas del canal entrante `weather-warnings`:
 
 ```java
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
 import java.util.List;
 import java.util.concurrent.CompletionStage;
@@ -731,7 +714,7 @@ import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
 import org.eclipse.microprofile.reactive.messaging.Incoming;
 import org.eclipse.microprofile.reactive.messaging.Message;
-import com.redhat.smartcity.weather.WeatherWarning;
+import com.joedayz.smartcity.weather.WeatherWarning;
 import io.quarkus.logging.Log;
 
 @jakarta.enterprise.context.ApplicationScoped
@@ -824,6 +807,7 @@ public interface WeatherService {
 
 ```java
 import io.smallrye.mutiny.Uni;
+import io.smallrye.mutiny.infrastructure.Infrastructure;
 
 @Fallback(fallbackMethod = "assumeNoWarnings")
 @Timeout
@@ -831,6 +815,7 @@ public Uni<Void> checkWeatherForPark(Park park) {
     var warningsStream = weatherService.getWarningsByCity(park.city);
     
     return warningsStream
+        .emitOn(Infrastructure.getDefaultWorkerPool())
         .onItem()
         .invoke(warnings -> {
             for (WeatherWarning warning : warnings) {
@@ -856,10 +841,12 @@ public Uni<Void> assumeNoWarnings(Park park) {
 12.3. Actualiza el método `ParksResource#checkWeather` para devolver un stream `Uni<Void>`:
 
 ```java
+import io.smallrye.common.annotation.Blocking;
 import io.smallrye.mutiny.Uni;
 
 @POST
 @Path("/{id}/weathercheck")
+@Blocking
 @Operation(summary = "Verificar clima para un parque", description = "Verifica alertas meteorológicas y cierra el parque si es necesario")
 @Transactional
 public Uni<Void> checkWeather(@PathParam("id") Long id) {
@@ -871,7 +858,10 @@ public Uni<Void> checkWeather(@PathParam("id") Long id) {
 }
 ```
 
-**Nota:** El ejemplo anterior todavía contiene operaciones bloqueantes, porque el acceso a la base de datos no es reactivo.
+**Nota:** El acceso a la base de datos sigue siendo bloqueante, y por eso hacen falta dos ajustes:
+
+- `@Blocking` ejecuta el endpoint en un hilo del pool. Sin él, `@Transactional` falla, porque un método que devuelve `Uni` corre en el event loop.
+- `emitOn(...)` pasa la respuesta del servicio weather a un hilo del pool antes de guardar. Sin él, la escritura falla y el `@Fallback` **oculta el error**: el endpoint responde 204 y el parque puede quedar sin actualizar.
 
 12.4. Regresa al navegador y verifica que la aplicación funcione como se espera.
 
@@ -947,10 +937,10 @@ parksAffected_count_total 5.0
 
 ### Paso 14: Crear Pruebas
 
-14.1. Crea la clase de prueba `ParksResourceTest` en `src/test/java/com/redhat/smartcity/ParksResourceTest.java`:
+14.1. Crea la clase de prueba `ParksResourceTest` en `src/test/java/com/joedayz/smartcity/ParksResourceTest.java`:
 
 ```java
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.RestAssured;
@@ -1080,7 +1070,7 @@ python serve.py
 - Verifica que PostgreSQL Dev Services esté funcionando
 - Verifica los logs para errores de conexión a la base de datos
 - Asegúrate de que el puerto 8080 esté libre
-- Verifica que los archivos `.pem` existan en `src/main/resources/`
+- En el perfil `prod`, verifica que `JWT_PRIVATE_KEY` y `JWT_PUBLIC_KEY` apunten a archivos existentes
 
 ### Error: "column size does not exist"
 
@@ -1096,12 +1086,8 @@ public Integer size;
 **Problema:** La configuración JWT no está correcta o las claves no existen.
 
 **Solución:**
-1. Verifica que los archivos `privateKey.pem` y `publicKey.pem` existan en `src/main/resources/`
-2. Verifica que `application.properties` tenga:
-   ```properties
-   mp.jwt.verify.publickey.location=publicKey.pem
-   mp.jwt.verify.publickey.algorithm=RS256
-   ```
+1. Verifica que `mp.jwt.verify.issuer` coincida con el emisor que usa `JwtGenerator`
+2. Si reiniciaste la aplicación en dev, el token anterior ya no es válido
 3. Haz logout y login de nuevo para obtener un nuevo token JWT
 
 ### Error: "Response could not be mapped to type"

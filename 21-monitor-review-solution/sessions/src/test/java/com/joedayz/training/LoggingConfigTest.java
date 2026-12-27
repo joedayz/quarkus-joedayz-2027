@@ -25,7 +25,7 @@ public class LoggingConfigTest {
 
     @Test
     public void testDebugLevel() {
-        testConfigValueEquals( "%dev.quarkus.log.category.\"com.redhat.training\".level", "DEBUG" );
+        testConfigValueEquals( "%dev.quarkus.log.category.\"com.joedayz.training\".level", "DEBUG" );
     }
 
 }

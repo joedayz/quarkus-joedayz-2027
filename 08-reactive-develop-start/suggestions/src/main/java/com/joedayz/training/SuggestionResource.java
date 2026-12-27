@@ -1,5 +1,6 @@
 package com.joedayz.training;
 
+import io.quarkus.hibernate.reactive.panache.common.WithTransaction;
 import io.smallrye.mutiny.Uni;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -13,6 +14,7 @@ import jakarta.ws.rs.core.MediaType;
 public class SuggestionResource {
 
     @DELETE
+    @WithTransaction
     public Uni<Long> deleteAll() {
         return Suggestion.deleteAll();
     }
