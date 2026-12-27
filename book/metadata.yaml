@@ -8,3 +8,7 @@ documentclass: report
 geometry: margin=2.3cm
 colorlinks: true
 fontsize: 11pt
+header-includes:
+  - |
+    \usepackage{fvextra}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}

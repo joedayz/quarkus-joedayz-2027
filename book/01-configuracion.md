@@ -1,4 +1,4 @@
-# Configuración con MicroProfile Config
+# Capítulo 01. Configuración con MicroProfile Config
 
 > **Laboratorio:** [`01-develop-config-start`](../01-develop-config-start) ·
 > **Solución:** [`01-develop-config-solution`](../01-develop-config-solution)

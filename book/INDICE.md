@@ -11,6 +11,8 @@
 **Estructura de cada capítulo**: objetivos, problema que resuelve, lecciones, errores frecuentes, resumen,
 preguntas de repaso y enlace al laboratorio (`start` y `solution`).
 
+**Capítulos escritos**: 00 a 06.
+
 ## Vista general
 
 | Parte | Capítulos | Tema |
