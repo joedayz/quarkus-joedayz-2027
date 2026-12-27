@@ -80,7 +80,6 @@ podman ps
 
 Deberías ver contenedores corriendo para:
 - `joedayz-postgres` (PostgreSQL en puerto 5432)
-- `joedayz-zookeeper` (Zookeeper en puerto 2181)
 - `joedayz-kafka` (Kafka en puerto 9092)
 - `joedayz-kafka-ui` (Kafka UI opcional en puerto 9080)
 

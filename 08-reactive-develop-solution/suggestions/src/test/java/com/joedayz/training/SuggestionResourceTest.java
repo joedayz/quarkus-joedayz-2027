@@ -40,6 +40,22 @@ public class SuggestionResourceTest {
         assertThat(retrieved.clientId).isEqualTo( 2L );
     }
 
+    @Test
+    public void testListEndpoint() {
+        createSuggestion( 3L, 105L );
+        createSuggestion( 3L, 106L );
+
+        Suggestion[] suggestions = given()
+                .when()
+                .get()
+                .then()
+                .statusCode( HttpStatus.SC_OK )
+                .extract()
+                .as( Suggestion[].class );
+
+        assertThat( suggestions ).hasSize( 2 );
+    }
+
     private Suggestion createSuggestion( Long clientId, Long itemId ) {
         Suggestion newSuggestion = new Suggestion( clientId, itemId );
 

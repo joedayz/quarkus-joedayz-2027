@@ -773,12 +773,12 @@ quarkus.datasource.devservices.image-name=postgres:17
 
 #### Docker:
 ```bash
-docker login registry.ocp4.example.com:8443
+docker login docker.io
 ```
 
 #### Podman:
 ```bash
-podman login registry.ocp4.example.com:8443
+podman login docker.io
 ```
 
 ### Problema 4: Error al compilar nativo

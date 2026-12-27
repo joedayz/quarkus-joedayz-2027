@@ -1,5 +1,6 @@
 package com.joedayz.training;
 
+import io.quarkus.hibernate.reactive.panache.Panache;
 import io.quarkus.hibernate.reactive.panache.common.WithTransaction;
 import io.smallrye.mutiny.Multi;
 import io.smallrye.mutiny.Uni;
@@ -30,8 +31,7 @@ public class SuggestionResource {
 
     @GET
     public Multi<Suggestion> list(){
-        return Suggestion.<Suggestion>listAll()
-                .onItem().transformToMulti(list ->
-                        Multi.createFrom().iterable(list));
+        return Panache.withSession(() -> Suggestion.<Suggestion>listAll())
+                .onItem().transformToMulti(list -> Multi.createFrom().iterable(list));
     }
 }

@@ -159,8 +159,7 @@ Tu archivo `application.properties` debería verse así:
 
 ```properties
 # Dev Services
-quarkus.datasource.devservices.image-name=docker.io/library/postgres:17
-quarkus.kafka.devservices.image-name=registry.ocp4.example.com:8443/redhattraining/do378-redpanda:v22.3.4
+quarkus.datasource.devservices.image-name=postgres:17
 
 # Incoming Channels
 mp.messaging.incoming.new-speakers-in.connector=smallrye-kafka
@@ -182,20 +181,7 @@ mp.messaging.outgoing.upstream-members-out.topic=upstream-members-signed-up
 mp.messaging.outgoing.upstream-members-out.value.serializer=io.quarkus.kafka.client.serialization.ObjectMapperSerializer
 ```
 
-**Nota sobre Dev Services:** Si estás usando un registro de imágenes diferente o Docker Hub, puedes modificar las líneas de Dev Services. Por ejemplo:
-
-**Para Docker Hub:**
-```properties
-quarkus.datasource.devservices.image-name=postgres:17
-quarkus.kafka.devservices.image-name=redpandadata/redpanda:v22.3.4
-```
-
-**Para Podman (si no tienes acceso al registro):**
-```properties
-# Comentar o eliminar las líneas de image-name para usar las imágenes por defecto
-# quarkus.datasource.devservices.image-name=...
-# quarkus.kafka.devservices.image-name=...
-```
+**Nota sobre Dev Services:** no hace falta indicar una imagen de Kafka. Quarkus elige una pública y la inicia en los modos dev y test.
 
 ---
 
@@ -632,19 +618,10 @@ mvnw.cmd clean verify -Pnative
 
 ### Problema: No se pueden descargar las imágenes de Docker/Podman
 
-**Solución:** Modifica `application.properties` para usar imágenes públicas:
+**Solución:** Comprueba que Podman o Docker esté en ejecución y que tengas acceso a internet. Puedes descargar la imagen antes de empezar:
 
-```properties
-# Usar imágenes públicas de Docker Hub
-quarkus.datasource.devservices.image-name=postgres:17
-quarkus.kafka.devservices.image-name=redpandadata/redpanda:v22.3.4
-```
-
-O comenta las líneas para usar las imágenes por defecto:
-
-```properties
-# quarkus.datasource.devservices.image-name=...
-# quarkus.kafka.devservices.image-name=...
+```bash
+podman pull docker.io/library/postgres:17
 ```
 
 ### Problema: Error de compilación relacionado con el deserializer

@@ -60,10 +60,10 @@ O si prefieres usar Podman directamente:
 podman run -d \
   --name keycloak \
   -p 8888:8080 \
-  -e KEYCLOAK_ADMIN=admin \
-  -e KEYCLOAK_ADMIN_PASSWORD=admin \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
   -v $(pwd)/realm.json:/opt/keycloak/data/import/realm.json:Z \
-  quay.io/keycloak/keycloak:24.0 \
+  quay.io/keycloak/keycloak:26.8.4 \
   start-dev --import-realm
 ```
 
@@ -72,10 +72,10 @@ podman run -d \
 podman run -d `
   --name keycloak `
   -p 8888:8080 `
-  -e KEYCLOAK_ADMIN=admin `
-  -e KEYCLOAK_ADMIN_PASSWORD=admin `
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin `
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin `
   -v ${PWD}/realm.json:/opt/keycloak/data/import/realm.json:Z `
-  quay.io/keycloak/keycloak:24.0 `
+  quay.io/keycloak/keycloak:26.8.4 `
   start-dev --import-realm
 ```
 

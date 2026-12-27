@@ -65,10 +65,9 @@ El archivo `application.properties` está configurado con:
 
 ```properties
 quarkus.http.access-log.enabled=true
-quarkus.rest-client."com.joedayz.training.PricesService".url=http://localhost:5000/
+quarkus.rest-client."com.joedayz.training.PricesService".url=http://localhost:5500/
 
 quarkus.thread-pool.max-threads=1
-quarkus.vertx.worker-pool-size=1
 quarkus.vertx.event-loops-pool-size=1
 ```
 
