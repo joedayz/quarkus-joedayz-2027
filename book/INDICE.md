@@ -247,9 +247,11 @@ preguntas de repaso y enlace al laboratorio (`start` y `solution`).
 *Teoría. Sesión: `23-async-virtual-threads`*
 
 - 23.1 Hilos de plataforma frente a virtual threads
-- 23.2 Virtual threads en Quarkus
-- 23.3 Pinning, `ThreadLocal` y recursos limitados
-- 23.4 Imperativo, reactivo o virtual threads: cómo elegir
+- 23.2 Virtual threads en Quarkus: `@RunOnVirtualThread` y activación global
+- 23.3 Llamadas en paralelo
+- 23.4 Recursos limitados: por qué hay que acotar la concurrencia
+- 23.5 Pinning, `ThreadLocal` y tareas de CPU
+- 23.6 Imperativo, reactivo o virtual threads: cómo elegir
 
 ## Parte VIII. Quarkus 4 e inteligencia artificial
 
