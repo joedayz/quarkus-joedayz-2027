@@ -1,7 +1,7 @@
 # LAB 10: QUARKUS REACTIVE ARCHITECTURE
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Descripción
 
@@ -23,7 +23,7 @@ El endpoint `GET /product/{id}/priceHistory` depende del servicio **prices** par
 ```
 07-reactive-architecture-start/
 ├── products/          # Servicio Quarkus (Java)
-│   ├── src/main/java/com/utp/training/
+│   ├── src/main/java/com/joedayz/training/
 │   │   ├── ProductsResource.java      # Recurso REST
 │   │   ├── PricesService.java         # Cliente REST
 │   │   ├── ProductPriceHistory.java   # Modelo de datos
@@ -38,7 +38,7 @@ El endpoint `GET /product/{id}/priceHistory` depende del servicio **prices** par
 
 ## Prerequisitos
 
-- Java 21+
+- Java 25+
 - Maven 3.8+
 - Docker o Podman
 - curl (o PowerShell en Windows)
@@ -65,7 +65,7 @@ El archivo `application.properties` está configurado con:
 
 ```properties
 quarkus.http.access-log.enabled=true
-quarkus.rest-client."edu.utp.training.PricesService".url=http://localhost:5000/
+quarkus.rest-client."com.joedayz.training.PricesService".url=http://localhost:5000/
 
 quarkus.thread-pool.max-threads=1
 quarkus.vertx.worker-pool-size=1

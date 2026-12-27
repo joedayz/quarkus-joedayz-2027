@@ -4,7 +4,7 @@ Este proyecto implementa una API reactiva para un sistema de sugerencias de comp
 
 ## 📋 Requisitos Previos
 
-- **Java 21** o superior
+- **Java 25** o superior
 - **Maven 3.8+** o usar el wrapper incluido (`mvnw` / `mvnw.cmd`)
 - **Docker** o **Podman** (para ejecutar la base de datos PostgreSQL)
 - **Git** (opcional)
@@ -54,13 +54,13 @@ mvnw.cmd quarkus:add-extension -Dextensions="hibernate-reactive-panache,reactive
 Edita el archivo `src/main/resources/application.properties` y configura la imagen de PostgreSQL:
 
 ```properties
-quarkus.datasource.devservices.image-name=postgres:14.1
+quarkus.datasource.devservices.image-name=postgres:17
 ```
 
 O si estás usando un registro privado:
 
 ```properties
-quarkus.datasource.devservices.image-name=registry.ocp4.example.com:8443/redhattraining/do378-postgres:14.1
+quarkus.datasource.devservices.image-name=docker.io/library/postgres:17
 ```
 
 ## 🏃 Ejecutar la Aplicación
@@ -351,7 +351,7 @@ suggestions/
 ├── src/
 │   ├── main/
 │   │   ├── java/
-│   │   │   └── com/utp/training/
+│   │   │   └── com/joedayz/training/
 │   │   │       ├── Suggestion.java          # Entidad Panache
 │   │   │       └── SuggestionResource.java  # Recurso REST
 │   │   ├── resources/
@@ -361,7 +361,7 @@ suggestions/
 │   │       └── Dockerfile.native            # Dockerfile para nativo
 │   └── test/
 │       └── java/
-│           └── com/utp/training/
+│           └── com/joedayz/training/
 │               └── SuggestionResourceTest.java  # Tests
 ├── pom.xml
 ├── mvnw                                    # Maven wrapper (Unix)
@@ -393,4 +393,4 @@ Asegúrate de que Docker Desktop esté ejecutándose y que WSL2 esté habilitado
 
 ## 📄 Licencia
 
-Este proyecto es parte de un curso de entrenamiento UTP.
+Este proyecto es parte de un curso de JoeDayz Academy.

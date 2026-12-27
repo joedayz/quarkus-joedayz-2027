@@ -1,11 +1,11 @@
 # LAB 2: QUARKUS CONFIG
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## 1. Cargar en su IDE el proyecto 01-develop-config-start
 
-## 2. Examina la clase `edu.utp.training.ExpenseValidatorCli`
+## 2. Examina la clase `com.joedayz.training.ExpenseValidatorCli`
 
 - Esta clase define una aplicación de línea de comandos que recibe un argumento.
 - La aplicación utiliza la clase `ExpenseValidator` para determinar si el argumento proporcionado está dentro de un rango definido de valores enteros y muestra un mensaje en la salida de la consola.
@@ -104,13 +104,13 @@ Valid amount: 255
 ### 9.1. Crea una interfaz con la configuración mínima de metadatos
 
 - Llama a la interfaz `ExpenseConfiguration`.
-- Crea la interfaz en el paquete `edu.utp.training`.
+- Crea la interfaz en el paquete `com.joedayz.training`.
 - Anota la interfaz con la anotación `io.smallrye.config.ConfigMapping`.
 - Define `expense` como el prefijo de mapeo.
 - Usa la anotación `io.smallrye.config.WithDefault` para definir `false` como el valor predeterminado de la propiedad de configuración `debug-enabled`.
 
 ```java
-package edu.utp.training;
+package com.joedayz.training;
 
 import io.smallrye.config.ConfigMapping;
 import io.smallrye.config.WithDefault;

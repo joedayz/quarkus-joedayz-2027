@@ -2,7 +2,7 @@
 
 Autor: José Díaz
 
-Github Repo: https://github.com/joedayz/quarkus-utp-2026.git
+Github Repo: https://github.com/joedayz/quarkus-joedayz-2027.git
 
 Este proyecto demuestra cómo implementar autenticación y autorización usando JWT (JSON Web Tokens) en Quarkus con SmallRye JWT.
 
@@ -15,7 +15,7 @@ Este proyecto incluye:
 
 ## Prerrequisitos
 
-- Java 21 o superior
+- Java 25 o superior
 - Maven 3.8+ o usar el wrapper incluido (`mvnw`)
 - Docker o Podman (opcional, para contenedores)
 
@@ -402,7 +402,7 @@ expenses/
 ├── src/
 │   ├── main/
 │   │   ├── java/
-│   │   │   └── com/utp/training/
+│   │   │   └── com/joedayz/training/
 │   │   │       ├── expense/
 │   │   │       │   ├── AdminResource.java
 │   │   │       │   ├── UserResource.java
@@ -418,7 +418,7 @@ expenses/
 │   │       └── Dockerfile.native
 │   └── test/
 │       └── java/
-│           └── com/utp/training/
+│           └── com/joedayz/training/
 │               ├── expense/
 │               │   ├── AdminResourceTest.java
 │               │   └── UserResourceTest.java

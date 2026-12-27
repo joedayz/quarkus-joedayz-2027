@@ -1,6 +1,6 @@
-# UTP Conference Monitoring Demo
+# JoeDayz Conference Monitoring Demo
 
-Stack completo de monitoreo con Jaeger, Prometheus y Grafana para la aplicación UTP Conference.
+Stack completo de monitoreo con Jaeger, Prometheus y Grafana para la aplicación JoeDayz Conference.
 
 ## 🚀 Inicio Rápido
 
@@ -30,7 +30,7 @@ cd speakers
 
 ## 📈 Dashboard
 
-El dashboard "UTP Conference Metrics Dashboard" incluye:
+El dashboard "JoeDayz Conference Metrics Dashboard" incluye:
 - Métrica personalizada: `callsToGetSessions`
 - HTTP requests rate y response time
 - JVM memory y GC metrics

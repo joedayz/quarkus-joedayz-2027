@@ -1,7 +1,7 @@
 # LAB 5: QUARKUS NATIVE
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -30,7 +30,7 @@ El módulo `expense-function` contiene:
 Abre el archivo `expense-function/src/main/resources/application.properties`:
 
 ```properties
-quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-21
+quarkus.native.builder-image=quay.io/quarkus/ubi10-quarkus-mandrel-builder-image:jdk-25
 quarkus.jib.base-native-image=quay.io/quarkus/quarkus-micro-image:2.0
 
 quarkus.native.container-build=false
@@ -113,7 +113,7 @@ Invoke-WebRequest -Uri http://localhost:8080/expenses -Method GET | Select-Objec
 Abre `expense-function/src/main/resources/application.properties` y actualiza la configuración:
 
 ```properties
-quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-21
+quarkus.native.builder-image=quay.io/quarkus/ubi10-quarkus-mandrel-builder-image:jdk-25
 quarkus.jib.base-native-image=quay.io/quarkus/quarkus-micro-image:2.0
 
 quarkus.native.container-build=true
@@ -224,7 +224,7 @@ Invoke-WebRequest -Uri http://localhost:8080/expenses -Method GET | Select-Objec
 El archivo `expense-function/src/main/docker/Dockerfile.native` contiene:
 
 ```dockerfile
-FROM registry.access.redhat.com/ubi9/ubi-minimal:9.5
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.2
 WORKDIR /work/
 RUN chown 1001 /work \
     && chmod "g+rwX" /work \
@@ -526,7 +526,7 @@ quarkus.container-image.group=joedayz
 quarkus.container-image.name=expense-function
 quarkus.native.container-build=true
 quarkus.native.container-runtime=podman
-quarkus.native.builder-image=quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-25
+quarkus.native.builder-image=quay.io/quarkus/ubi10-quarkus-mandrel-builder-image:jdk-25
 ```
 
 Pasos:

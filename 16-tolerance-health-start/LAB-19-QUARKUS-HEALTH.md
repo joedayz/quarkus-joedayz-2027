@@ -1,7 +1,7 @@
 # LAB 19: QUARKUS HEALTH
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -24,8 +24,8 @@ Abre el proyecto `16-tolerance-health-start` con tu editor favorito.
 
 Revisa los siguientes archivos para entender la estructura del proyecto:
 
-- **`edu.utp.training.service.StateService`**: Es un bean que controla si la aplicación está viva.
-- **`edu.utp.training.SolverResource`**: Es una clase que expone un endpoint REST que soluciona ecuaciones matemáticas.
+- **`com.joedayz.training.service.StateService`**: Es un bean que controla si la aplicación está viva.
+- **`com.joedayz.training.SolverResource`**: Es una clase que expone un endpoint REST que soluciona ecuaciones matemáticas.
 
 ### 3. Instalar la Extensión Quarkus Health
 

@@ -1,7 +1,7 @@
 # LAB 16: QUARKUS SECURE REVIEW
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 Abre el proyecto `13-secure-review-start`.
 
@@ -38,7 +38,6 @@ Agrega las siguientes propiedades en `src/main/resources/application.properties`
 quarkus.oidc.auth-server-url=http://localhost:8888/realms/quarkus
 quarkus.oidc.client-id=backend-service
 quarkus.oidc.credentials.secret=secret
-quarkus.oidc.tls.verification=none
 ```
 
 #### 2.3. Verifica que el test ConfigTest pasa
@@ -57,7 +56,7 @@ La aplicación debería permitir solo requests del origen localhost en el puerto
 
 ```properties
 # CORS settings
-quarkus.http.cors=true
+quarkus.http.cors.enabled=true
 quarkus.http.cors.origins=http://localhost:9000,http://localhost:8080
 quarkus.http.cors.methods=GET,POST,PUT,DELETE,OPTIONS
 quarkus.http.cors.headers=accept,authorization,content-type,x-requested-with
@@ -78,7 +77,7 @@ mvn clean test -Dtest=CorsTest
 - **POST /speakers:** necesita el rol de `modify`.
 - **PUT /speakers/{uuid}:** necesita el rol de `modify`.
 
-#### 4.1. Abre `edu.utp.training.SpeakerResource`
+#### 4.1. Abre `com.joedayz.training.SpeakerResource`
 
 Usa la anotación `@RolesAllowed` para asegurar los endpoints.
 
@@ -169,7 +168,6 @@ Agrega las siguientes propiedades en `src/main/resources/application.properties`
 quarkus.oidc.auth-server-url=http://localhost:8888/realms/quarkus
 quarkus.oidc.client-id=backend-service
 quarkus.oidc.credentials.secret=secret
-quarkus.oidc.tls.verification=none
 ```
 
 #### 2.3. Verifica que el test ConfigTest pasa
@@ -188,7 +186,7 @@ La aplicación debería permitir solo requests del origen localhost en el puerto
 
 ```properties
 # CORS settings
-quarkus.http.cors=true
+quarkus.http.cors.enabled=true
 quarkus.http.cors.origins=http://localhost:9000,http://localhost:8080
 quarkus.http.cors.methods=GET,POST,PUT,DELETE,OPTIONS
 quarkus.http.cors.headers=accept,authorization,content-type,x-requested-with
@@ -209,7 +207,7 @@ mvn clean test -Dtest=CorsTest
 - **POST /speakers:** necesita el rol de `modify`.
 - **PUT /speakers/{uuid}:** necesita el rol de `modify`.
 
-#### 4.1. Abre `edu.utp.training.SpeakerResource`
+#### 4.1. Abre `com.joedayz.training.SpeakerResource`
 
 Usa la anotación `@RolesAllowed` para asegurar los endpoints.
 

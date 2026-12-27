@@ -1,7 +1,7 @@
 # LAB 23: QUARKUS MONITOR TRACE
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Descripción
 
@@ -128,6 +128,8 @@ quarkus.otel.traces.sampler.arg=1
 quarkus.log.console.format=%d{HH:mm:ss} %-5p traceId=%X{traceId}, spanId=%X{spanId}, parentId=%X{parentId}, sampled=%X{sampled} [%c{2.}] (%t) %s%e%n
 quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
 quarkus.otel.exporter.otlp.traces.protocol=grpc
+quarkus.otel.metrics.enabled=false
+quarkus.otel.logs.enabled=false
 ```
 
 ### Configuración para el Servicio Multiplier
@@ -142,6 +144,8 @@ quarkus.otel.traces.sampler.arg=1
 quarkus.log.console.format=%d{HH:mm:ss} %-5p traceId=%X{traceId}, spanId=%X{spanId}, parentId=%X{parentId}, sampled=%X{sampled} [%c{2.}] (%t) %s%e%n
 quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
 quarkus.otel.exporter.otlp.traces.protocol=grpc
+quarkus.otel.metrics.enabled=false
+quarkus.otel.logs.enabled=false
 ```
 
 ### Configuración para el Servicio Solver
@@ -156,6 +160,8 @@ quarkus.otel.traces.sampler.arg=1
 quarkus.log.console.format=%d{HH:mm:ss} %-5p traceId=%X{traceId}, spanId=%X{spanId}, parentId=%X{parentId}, sampled=%X{sampled} [%c{2.}] (%t) %s%e%n
 quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
 quarkus.otel.exporter.otlp.traces.protocol=grpc
+quarkus.otel.metrics.enabled=false
+quarkus.otel.logs.enabled=false
 ```
 
 **Explicación de las propiedades:**
@@ -256,7 +262,7 @@ Invoke-WebRequest -Uri "http://localhost:8081/adder/5/3" -UseBasicParsing | Sele
 1. Refresca la consola web de Jaeger (http://localhost:16686)
 2. Selecciona el servicio **adder** desde el campo **Service** en el panel **Search** a la izquierda
 3. Haz clic en **Find Traces** para ver las trazas
-4. Haz clic en la traza `adder:GET:edu.utp.training.AdderResource` para ver los detalles de la traza
+4. Haz clic en la traza `adder:GET:com.joedayz.training.AdderResource` para ver los detalles de la traza
 
 ### 6.4. Invocar el Endpoint del Servicio Multiplier
 
@@ -280,7 +286,7 @@ Invoke-WebRequest -Uri "http://localhost:8082/multiplier/5/3" -UseBasicParsing |
 
 1. En Jaeger, selecciona el servicio **multiplier** desde el campo **Service**
 2. Haz clic en **Find Traces**
-3. Haz clic en `multiplier:GET:edu.utp.training.MultiplierService.multiply` para ver el detalle de la traza
+3. Haz clic en `multiplier:GET:com.joedayz.training.MultiplierService.multiply` para ver el detalle de la traza
 
 ### 6.6. Invocar el Endpoint del Servicio Solver
 
@@ -310,7 +316,7 @@ Invoke-WebRequest -Uri "http://localhost:8080/solver/5%2A4+3" -UseBasicParsing |
 
 1. En Jaeger, selecciona el servicio **solver** desde el campo **Service**
 2. Haz clic en **Find Traces**
-3. Haz clic en `solver:GET:edu.utp.training.SolverService.solve` para ver el detalle de la traza
+3. Haz clic en `solver:GET:com.joedayz.training.SolverService.solve` para ver el detalle de la traza
 
 **Observación:** Esta traza debería mostrar múltiples spans porque el servicio solver hace llamadas a otros servicios (adder o multiplier) y estos a su vez pueden llamar al solver, creando una traza distribuida completa.
 

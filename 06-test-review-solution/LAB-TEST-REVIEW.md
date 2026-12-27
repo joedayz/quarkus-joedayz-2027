@@ -1,7 +1,7 @@
 # Laboratorio: Revisión de Pruebas
 
 **Autor:** José Díaz  
-**GitHub Repo:** `https://github.com/joedayz/quarkus-utp-2026.git`  
+**GitHub Repo:** `https://github.com/joedayz/quarkus-joedayz-2027.git`  
 **Proyecto a Abrir:** `06-test-review-start`
 
 ## Instrucciones
@@ -63,7 +63,7 @@ mvn test
 [INFO] BUILD FAILURE
 ```
 
-### 1.4. Abra el archivo `src/test/java/com/utp/training/conference/ScheduleResourceTest.java` y agregue las anotaciones `@QuarkusTest` y `@TestHTTPEndpoint`.
+### 1.4. Abra el archivo `src/test/java/com/joedayz/training/conference/ScheduleResourceTest.java` y agregue las anotaciones `@QuarkusTest` y `@TestHTTPEndpoint`.
 
 - La anotación `@TestHTTPEndpoint` debe usar el endpoint de la clase ScheduleResource.
 
@@ -165,7 +165,7 @@ location: class com.redhat.training.speaker.SpeakerResourceTest
 [INFO] BUILD FAILURE
 ```
 
-### 3.4. Abra el archivo `src/test/java/com/utp/training/speaker/SpeakerResourceTest.java` e inyecte el bean DeterministicIdGenerator en el campo idGenerator.
+### 3.4. Abra el archivo `src/test/java/com/joedayz/training/speaker/SpeakerResourceTest.java` e inyecte el bean DeterministicIdGenerator en el campo idGenerator.
 
 **Código a agregar:**
 
@@ -181,7 +181,7 @@ public class SpeakerResourceTest {
 }
 ```
 
-### 3.5. Abra el archivo `src/test/java/com/utp/training/speaker/DeterministicIdGenerator.java` e identifique la clase como un mock singleton bean.
+### 3.5. Abra el archivo `src/test/java/com/joedayz/training/speaker/DeterministicIdGenerator.java` e identifique la clase como un mock singleton bean.
 
 **Código a agregar:**
 
@@ -265,7 +265,7 @@ mvn test
 ## Paso 5: Abra el microservicio session y corrija la configuración de Dev Services
 
 ### Instrucción:
-Use la imagen de PostgreSQL para Dev Services: `postgres:14.1`
+Use la imagen de PostgreSQL para Dev Services: `postgres:17`
 
 ### 5.1. Navegue al directorio del servicio session.
 
@@ -299,7 +299,7 @@ Caused by: org.testcontainers.containers.ContainerFetchException: Can't get Dock
 **Configuración a modificar:**
 
 ```properties
-quarkus.datasource.devservices.image-name=postgres:14.1
+quarkus.datasource.devservices.image-name=postgres:17
 ```
 
 ### 5.5. Ejecute las pruebas. Verifique que el método testGetSessionWithSpeaker falle.
@@ -330,7 +330,7 @@ JSON path speaker.firstName doesn't match. Expected: Pablo Actual: null
 - Corrija la prueba **mockeando este método**.
 - El método mockeado debe **retornar un speaker** que cumpla con las expectativas de la prueba.
 
-### 6.1. Abra el archivo `src/test/java/com/utp/training/conference/session/SessionResourceTest.java`.
+### 6.1. Abra el archivo `src/test/java/com/joedayz/training/conference/session/SessionResourceTest.java`.
 
 En el método `testGetSessionWithSpeaker()`, mockee el servicio de speakers para que devuelva un speaker:
 
@@ -338,7 +338,7 @@ En el método `testGetSessionWithSpeaker()`, mockee el servicio de speakers para
 
 ```java
 import org.mockito.Mockito;
-import edu.utp.training.conference.speaker.Speaker;
+import com.joedayz.training.conference.speaker.Speaker;
 
 @Test
 public void testGetSessionWithSpeaker() {

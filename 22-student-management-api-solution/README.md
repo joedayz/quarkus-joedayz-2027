@@ -242,7 +242,7 @@ La solution usa `%prod.quarkus.datasource.password=${STUDENT_DB_PASSWORD:...}`; 
 
 ## Requisitos (desarrollo local)
 
-- Java 21, Maven 3.8+, Docker (tests con Dev Services; Jaeger opcional para trazas locales).
+- Java 25, Maven 3.8+, Docker (tests con Dev Services; Jaeger opcional para trazas locales).
 
 ## Ejecutar en desarrollo
 
@@ -285,7 +285,7 @@ Los tests desactivan OpenTelemetry (`%test`).
 
 ## Tests automatizados
 
-Ubicación: `src/test/java/edu/utp/quarkus/student/`.
+Ubicación: `src/test/java/com/joedayz/quarkus/student/`.
 
 | Clase | Qué comprueba |
 |--------|----------------|

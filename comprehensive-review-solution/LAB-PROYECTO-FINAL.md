@@ -15,7 +15,7 @@ Actualizar una aplicación basada en microservicios existente, crear un nuevo mi
 ## Antes de Comenzar
 
 Asegúrate de tener instalado:
-- Java 21 o superior
+- Java 25 o superior
 - Maven 3.8 o superior
 - Python 3 (para ejecutar el frontend)
 - Docker o Podman (para contenedores)
@@ -176,11 +176,11 @@ Debes desarrollar la lógica requerida en el servicio parks para leer alertas de
 | `city` | `String` | La ciudad donde se encuentra el parque. |
 | `status` | `Status` | Uno de los valores del enum `Status {CLOSED, OPEN}`. Debes definir este enum. |
 
-- El servicio parks debe usar Quarkus Dev Services para proporcionar una base de datos. Debes establecer `registry.ocp4.example.com:8443/redhattraining/do378-postgres:14.1` como la imagen de Dev Services para PostgreSQL.
+- El servicio parks debe usar Quarkus Dev Services para proporcionar una base de datos. Debes establecer `docker.io/library/postgres:17` como la imagen de Dev Services para PostgreSQL.
 
 **Nota:** Si no tienes acceso a ese registro, puedes usar la imagen estándar de PostgreSQL:
 ```
-quarkus.datasource.devservices.image-name=postgres:14
+quarkus.datasource.devservices.image-name=postgres:17
 ```
 
 - El ejercicio te proporciona el archivo `~/comprehensive-review-start/materials/import.sql` con datos de muestra para poblar la base de datos parks. Puedes copiar este archivo al servicio parks para poblar la base de datos parks.
@@ -262,12 +262,12 @@ cd parks
 # Database Configuration
 quarkus.datasource.db-kind=postgresql
 quarkus.datasource.devservices.enabled=true
-quarkus.datasource.devservices.image-name=postgres:14
-quarkus.hibernate-orm.database.generation=drop-and-create
+quarkus.datasource.devservices.image-name=postgres:17
+quarkus.hibernate-orm.schema-management.strategy=drop-and-create
 quarkus.hibernate-orm.log.sql=true
 
 # Si tienes acceso al registro de Red Hat:
-# quarkus.datasource.devservices.image-name=registry.ocp4.example.com:8443/redhattraining/do378-postgres:14.1
+# quarkus.datasource.devservices.image-name=docker.io/library/postgres:17
 ```
 
 2.2. Copia el archivo `import.sql` al proyecto:
@@ -725,9 +725,8 @@ import java.util.List;
 import java.util.concurrent.CompletionStage;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.fasterxml.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
 import org.eclipse.microprofile.reactive.messaging.Incoming;
@@ -747,9 +746,7 @@ public class WeatherWarningsProcessor {
     private final ObjectMapper objectMapper;
 
     public WeatherWarningsProcessor() {
-        this.objectMapper = new ObjectMapper();
-        this.objectMapper.registerModule(new JavaTimeModule());
-        this.objectMapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+        this.objectMapper = new JsonMapper();
     }
 
     @Incoming("weather-warnings")

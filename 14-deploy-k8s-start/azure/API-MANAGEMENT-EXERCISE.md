@@ -61,7 +61,7 @@ az apim create \
   --resource-group $RESOURCE_GROUP \
   --name expense-apim \
   --publisher-email admin@example.com \
-  --publisher-name "UTP Training" \
+  --publisher-name "JoeDayz Training" \
   --sku-name Developer \
   --location $LOCATION
 ```

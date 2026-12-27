@@ -1,7 +1,7 @@
 # LAB 7: QUARKUS MOCK
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -41,7 +41,7 @@ El proyecto contiene cinco clases de prueba:
 
 ### 3.1. Abre la clase `CrudTest`
 
-Ubicada en: `src/test/java/com/utp/training/expense/CrudTest.java`
+Ubicada en: `src/test/java/com/joedayz/training/expense/CrudTest.java`
 
 Esta clase contiene pruebas de integración completas que verifican las operaciones CRUD:
 - `initialListOfExpensesIsEmpty()`: Verifica que la lista inicial esté vacía
@@ -80,14 +80,14 @@ mvn test
 
 ### 4.1. Abre la clase `ServiceMockTest`
 
-Ubicada en: `src/test/java/com/utp/training/expense/ServiceMockTest.java`
+Ubicada en: `src/test/java/com/joedayz/training/expense/ServiceMockTest.java`
 
 ### 4.2. Implementa la prueba mockeando `ExpenseService`
 
 Reemplaza el contenido de la clase con:
 
 ```java
-package edu.utp.training.expense;
+package com.joedayz.training.expense;
 
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.InjectMock;
@@ -179,14 +179,14 @@ mvn test -Dtest=ServiceMockTest
 
 ### 5.1. Abre la clase `PanacheMockTest`
 
-Ubicada en: `src/test/java/com/utp/training/expense/PanacheMockTest.java`
+Ubicada en: `src/test/java/com/joedayz/training/expense/PanacheMockTest.java`
 
 ### 5.2. Implementa la prueba mockeando entidades Panache
 
 Reemplaza el contenido de la clase con:
 
 ```java
-package edu.utp.training.expense;
+package com.joedayz.training.expense;
 
 import io.quarkus.panache.mock.PanacheMock;
 import io.quarkus.test.junit.QuarkusTest;
@@ -269,14 +269,14 @@ mvn test -Dtest=PanacheMockTest
 
 ### 6.1. Abre la clase `RestClientMockTest`
 
-Ubicada en: `src/test/java/com/utp/training/expense/RestClientMockTest.java`
+Ubicada en: `src/test/java/com/joedayz/training/expense/RestClientMockTest.java`
 
 ### 6.2. Implementa la prueba mockeando `FraudScoreService`
 
 Reemplaza el contenido de la clase con:
 
 ```java
-package edu.utp.training.expense;
+package com.joedayz.training.expense;
 
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.InjectMock;
@@ -361,14 +361,14 @@ mvn test -Dtest=RestClientMockTest
 
 ### 7.1. Abre la clase `SpyTest`
 
-Ubicada en: `src/test/java/com/utp/training/expense/SpyTest.java`
+Ubicada en: `src/test/java/com/joedayz/training/expense/SpyTest.java`
 
 ### 7.2. Implementa la prueba usando Spies
 
 Reemplaza el contenido de la clase con:
 
 ```java
-package edu.utp.training.expense;
+package com.joedayz.training.expense;
 
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.mockito.InjectSpy;

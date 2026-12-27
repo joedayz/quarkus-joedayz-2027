@@ -1,12 +1,13 @@
-# quarkus-utp-2026
-Repo del curso **Microservicios cloud-native con Quarkus en AWS** para la UTP.
+# quarkus-joedayz-2027
+Repo del curso **Microservicios cloud-native con Quarkus en AWS**, de JoeDayz Academy. Actualizado a **Quarkus 4** y **Java 25**, con una ruta de IA.
 
 ## Estructura general del curso
 
 - **docs**: diapositivas y PDFs de apoyo.
 - **labs**: enunciados de los laboratorios.
-- **00-21**: proyectos heredados del curso anterior (UTP), reutilizados y renombrados en el temario UTP.
-- **Nuevos proyectos UTP**:
+- **book**: teoría del curso en formato libro; ver el [índice de capítulos y lecciones](book/INDICE.md).
+- **00-21**: laboratorios base del curso.
+- **Proyectos adicionales**:
   - `22-student-management-api`: mini‑proyecto integrador (Student Management API).
   - `23-async-virtual-threads`: microservicios asíncronos usando virtual threads.
   - `24-aws-genai-bedrock`: integración de Quarkus con AWS Bedrock (módulo inspiración IA).
@@ -44,12 +45,12 @@ Repo del curso **Microservicios cloud-native con Quarkus en AWS** para la UTP.
   - `24-aws-genai-bedrock`: ejemplo de microservicio Quarkus que orquesta llamadas a AWS Lambda y consulta un modelo fundacional vía Bedrock (RAG o análisis semántico).
 
 - **Módulo 8 – Novedades de Quarkus (opcional, actualización de plataforma)**
-  - `25-whats-new-quarkus`: demo de la eviction por peso en la cache L2 (3.38), Quarkus MCP Server 2.0.1 y Quarkus LangChain4j 1.13.3 sobre Bedrock (upgrades de componentes en 3.40), más un resumen con enlaces del resto de novedades 3.34 → 3.39.
+  - `25-whats-new-quarkus`: demo de la eviction por peso en la cache L2 (3.38), Quarkus MCP Server y Quarkus LangChain4j sobre Bedrock, más un resumen con enlaces del resto de novedades 3.34 → 3.39.
 
 ## Cómo ejecutar los proyectos
 
 - **Requisitos generales**
-  - Java 21 instalado.
+  - Java 25 instalado.
   - Maven 3.8+.
   - Docker (recomendado para bases de datos y herramientas de observabilidad).
 
@@ -67,4 +68,4 @@ Repo del curso **Microservicios cloud-native con Quarkus en AWS** para la UTP.
   - Configuración local: ver `22-student-management-api/src/main/resources/application.properties` (PostgreSQL local `studentdb`).
   - En AWS RDS usar el perfil `prod` y ajustar la URL del datasource al endpoint de RDS.
 
-> Nota: varios proyectos mantienen el código base original del curso UTP, pero la narrativa y los ejercicios se adaptan al contexto educativo (UTP) y a AWS.
+> La versión anterior del curso (Quarkus 3.40 y Java 21) queda en la rama `main` hasta que se integre esta actualización.

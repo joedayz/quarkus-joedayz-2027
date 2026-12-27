@@ -15,7 +15,7 @@ Al finalizar este laboratorio, serás capaz de:
 
 ## Prerrequisitos
 
-- Java 21 o superior
+- Java 25 o superior
 - Maven 3.8+
 - Docker o Podman instalado
 - Conocimientos básicos de Quarkus y REST APIs
@@ -124,7 +124,6 @@ Edita `src/main/resources/application.properties` y configura las siguientes pro
 quarkus.oidc.auth-server-url=http://localhost:8888/realms/quarkus
 quarkus.oidc.client-id=backend-service
 quarkus.oidc.credentials.secret=secret
-quarkus.oidc.tls.verification=none
 
 # Auth settings
 quarkus.security.jaxrs.deny-unannotated-endpoints=true

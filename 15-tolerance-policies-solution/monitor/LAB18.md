@@ -2,7 +2,7 @@
 
 **Autor:** José Díaz
 
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Introducción
 
@@ -10,7 +10,7 @@ Este ejercicio requiere que agregues resiliencia a la aplicación monitor. Esta 
 
 ## Prerequisitos
 
-- Java 21 o superior
+- Java 25 o superior
 - Maven 3.8+ instalado
 - Editor de código favorito
 - `curl` instalado (Linux/Mac) o PowerShell (Windows)
@@ -22,7 +22,7 @@ Abre el proyecto `15-tolerance-policies-start` con tu editor favorito.
 
 ## Paso 2: Revisar los Endpoints
 
-Revisa los endpoints en `src/main/java/com/utp/training/MonitorResource.java`. Estos endpoints llaman a otros servicios:
+Revisa los endpoints en `src/main/java/com/joedayz/training/MonitorResource.java`. Estos endpoints llaman a otros servicios:
 
 - **`/info`** - Invoca `InfoService` para obtener información del sistema, acerca de la instancia cloud.
 - **`/status`** - Invoca `StatusService` para obtener el status de la instancia cloud.
@@ -101,7 +101,7 @@ Invoke-RestMethod -Uri "http://localhost:8080/info" -Method Get
 
 ### 4b. Inspeccionar InfoService
 
-Inspecciona el archivo `src/main/java/com/utp/training/sysinfo/InfoService.java`. Solo una de las cinco invocaciones al método `getInfo` son exitosas.
+Inspecciona el archivo `src/main/java/com/joedayz/training/sysinfo/InfoService.java`. Solo una de las cinco invocaciones al método `getInfo` son exitosas.
 
 ### 4c. Agregar la Anotación @Retry
 
@@ -143,11 +143,11 @@ Inspecciona los logs de la aplicación y verifica que Quarkus reintentó los req
 **Logs esperados:**
 
 ```
-ERROR [edu.utp.training.sysinfo.InfoService] (...) Request #1 has failed
-ERROR [edu.utp.training.sysinfo.InfoService] (...) Request #2 has failed
-ERROR [edu.utp.training.sysinfo.InfoService] (...) Request #3 has failed
-ERROR [edu.utp.training.sysinfo.InfoService] (...) Request #4 has failed
-INFO [edu.utp.training.sysinfo.InfoService] (...) Request #5 has succeeded
+ERROR [com.joedayz.training.sysinfo.InfoService] (...) Request #1 has failed
+ERROR [com.joedayz.training.sysinfo.InfoService] (...) Request #2 has failed
+ERROR [com.joedayz.training.sysinfo.InfoService] (...) Request #3 has failed
+ERROR [com.joedayz.training.sysinfo.InfoService] (...) Request #4 has failed
+INFO [com.joedayz.training.sysinfo.InfoService] (...) Request #5 has succeeded
 ```
 
 ## Paso 5: Usar la Política de Timeout
@@ -183,13 +183,13 @@ Inspecciona los logs de la aplicación y verifica que los requests están tomand
 **Logs esperados:**
 
 ```
-WARN [edu.utp.training.status.StatusService] (...) Request #1 is taking too long...
-INFO [edu.utp.training.status.StatusService] (...) Request #1 completed in 5001 milliseconds
+WARN [com.joedayz.training.status.StatusService] (...) Request #1 is taking too long...
+INFO [com.joedayz.training.status.StatusService] (...) Request #1 completed in 5001 milliseconds
 ```
 
 ### 5c. Inspeccionar StatusService
 
-Inspecciona el archivo `src/main/java/com/utp/training/status/StatusService.java`. Observa dos aspectos:
+Inspecciona el archivo `src/main/java/com/joedayz/training/status/StatusService.java`. Observa dos aspectos:
 
 - El método `getStatus` experimenta delays en 4 de 5 invocaciones.
 - El método `getStatus` necesita reintentar invocaciones que fallan debido al timeout.
@@ -241,15 +241,15 @@ Revisa los logs de la aplicación y verifica que Quarkus ha interrumpido las inv
 **Logs esperados:**
 
 ```
-WARN [edu.utp.training.status.StatusService] (...) Request #1 is taking too long...
-WARN [edu.utp.training.status.StatusService] (...) Request #1 has been interrupted after 200 milliseconds
-WARN [edu.utp.training.status.StatusService] (...) Request #2 is taking too long...
-WARN [edu.utp.training.status.StatusService] (...) Request #2 has been interrupted after 200 milliseconds
-WARN [edu.utp.training.status.StatusService] (...) Request #3 is taking too long...
-WARN [edu.utp.training.status.StatusService] (...) Request #3 has been interrupted after 200 milliseconds
-WARN [edu.utp.training.status.StatusService] (...) Request #4 is taking too long...
-WARN [edu.utp.training.status.StatusService] (...) Request #4 has been interrupted after 200 milliseconds
-INFO [edu.utp.training.status.StatusService] (...) Request #5 completed in 0 milliseconds
+WARN [com.joedayz.training.status.StatusService] (...) Request #1 is taking too long...
+WARN [com.joedayz.training.status.StatusService] (...) Request #1 has been interrupted after 200 milliseconds
+WARN [com.joedayz.training.status.StatusService] (...) Request #2 is taking too long...
+WARN [com.joedayz.training.status.StatusService] (...) Request #2 has been interrupted after 200 milliseconds
+WARN [com.joedayz.training.status.StatusService] (...) Request #3 is taking too long...
+WARN [com.joedayz.training.status.StatusService] (...) Request #3 has been interrupted after 200 milliseconds
+WARN [com.joedayz.training.status.StatusService] (...) Request #4 is taking too long...
+WARN [com.joedayz.training.status.StatusService] (...) Request #4 has been interrupted after 200 milliseconds
+INFO [com.joedayz.training.status.StatusService] (...) Request #5 completed in 0 milliseconds
 ```
 
 ## Paso 6: Usar una Política Fallback
@@ -324,16 +324,16 @@ Inspecciona los logs de la aplicación. El error ocurre cuando el método `getCp
 **Logs esperados:**
 
 ```
-WARN [edu.utp.training.cpu.CpuStatsService] (...) Cpu usage data in request #3 contains null values
+WARN [com.joedayz.training.cpu.CpuStatsService] (...) Cpu usage data in request #3 contains null values
 ERROR [io.quarkus.verticle.http.run.QuarkusErrorHandler] (...) HTTP Request to /cpu/stats failed, error id: ...: org.jboss.resteasy.spi.UnhandledException: java.lang.NullPointerException
     ...output omitted...
-    at edu.utp.training.cpu.CpuStatsService.calculateMean(CpuStatsService.java:55)
-    at edu.utp.training.cpu.CpuStatsService.getCpuStats(CpuStatsService.java:21)
+    at com.joedayz.training.cpu.CpuStatsService.calculateMean(CpuStatsService.java:55)
+    at com.joedayz.training.cpu.CpuStatsService.getCpuStats(CpuStatsService.java:21)
 ```
 
 ### 6d. Inspeccionar CpuStatsService
 
-Inspecciona el archivo `src/main/java/com/utp/training/cpu/CpuStatsService.java`. Una de las tres invocaciones del método `getCpuStats` falla porque la data contiene valores null. Los valores null resultan debido a un error cuando el servicio calcula la media y la desviación estándar.
+Inspecciona el archivo `src/main/java/com/joedayz/training/cpu/CpuStatsService.java`. Una de las tres invocaciones del método `getCpuStats` falla porque la data contiene valores null. Los valores null resultan debido a un error cuando el servicio calcula la media y la desviación estándar.
 
 ### 6e. Agregar la Anotación @Fallback
 
@@ -456,7 +456,7 @@ Presiona `Ctrl+C` para detener el script.
 
 ### 7d. Revisar CpuPredictionService
 
-Revisa el archivo `src/main/java/com/utp/training/cpu/CpuPredictionService.java`. El servicio puede solo manejar un request cada dos segundos. Caso contrario, el servicio arrojará un error.
+Revisa el archivo `src/main/java/com/joedayz/training/cpu/CpuPredictionService.java`. El servicio puede solo manejar un request cada dos segundos. Caso contrario, el servicio arrojará un error.
 
 ### 7e. Agregar la Anotación @CircuitBreaker
 

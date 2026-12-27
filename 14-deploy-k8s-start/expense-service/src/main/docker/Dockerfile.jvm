@@ -78,7 +78,7 @@
 #
 ###
 # Public UBI OpenJDK suitable for Podman/Kind
-FROM registry.access.redhat.com/ubi8/openjdk-21:1.19
+FROM registry.access.redhat.com/ubi10/openjdk-25:1.24
 
 ENV LANGUAGE='en_US:en'
 

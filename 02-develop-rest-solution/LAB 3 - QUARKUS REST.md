@@ -1,7 +1,7 @@
 # LAB 3: QUARKUS REST - SOLUCIÓN
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -14,7 +14,7 @@ Este documento contiene la solución completa del LAB 3: QUARKUS REST. Aquí enc
 #### ExpenseResource.java
 
 ```java
-package edu.utp.training;
+package com.joedayz.training;
 
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
@@ -68,7 +68,7 @@ public class ExpenseResource {
 #### ExpenseService.java
 
 ```java
-package edu.utp.training;
+package com.joedayz.training;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -126,9 +126,9 @@ quarkus.container-image.name=expense-service
 #### ExpenseServiceClient.java
 
 ```java
-package edu.utp.training.client;
+package com.joedayz.training.client;
 
-import edu.utp.training.model.Expense;
+import com.joedayz.training.model.Expense;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -151,10 +151,10 @@ public interface ExpenseServiceClient {
 #### ClientResource.java
 
 ```java
-package edu.utp.training.service;
+package com.joedayz.training.service;
 
-import edu.utp.training.client.ExpenseServiceClient;
-import edu.utp.training.model.Expense;
+import com.joedayz.training.client.ExpenseServiceClient;
+import com.joedayz.training.model.Expense;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -548,7 +548,7 @@ Usa el siguiente comando (ajusta la versión de la imagen si es necesario):
 
 ```bash
 podman run --rm --name expense-client -d \
-  -e QUARKUS_REST_CLIENT__COM_UTP_TRAINING_CLIENT_EXPENSESERVICECLIENT__URL="http://expense-service:8080" \
+  -e QUARKUS_REST_CLIENT__COM_JOEDAYZ_TRAINING_CLIENT_EXPENSESERVICECLIENT__URL="http://expense-service:8080" \
   -p 8090:8090 \
   --network expense-net \
   quay.io/expense-client:1.0.0-SNAPSHOT
@@ -558,7 +558,7 @@ podman run --rm --name expense-client -d \
 
 ```bash
 docker run --rm --name expense-client -d \
-  -e QUARKUS_REST_CLIENT__COM_UTP_TRAINING_CLIENT_EXPENSESERVICECLIENT__URL="http://expense-service:8080" \
+  -e QUARKUS_REST_CLIENT__COM_JOEDAYZ_TRAINING_CLIENT_EXPENSESERVICECLIENT__URL="http://expense-service:8080" \
   -p 8090:8090 \
   --network expense-net \
   quay.io/expense-client:1.0.0-SNAPSHOT
@@ -635,7 +635,7 @@ Para verificar que la solución está correcta:
 
 - Verifica que el puerto 8080 esté disponible
 - Revisa los logs para errores de compilación
-- Asegúrate de tener Java 21 instalado
+- Asegúrate de tener Java 25 instalado
 
 ### El cliente no puede conectar al servicio
 

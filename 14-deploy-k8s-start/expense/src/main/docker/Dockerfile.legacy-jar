@@ -3,7 +3,7 @@
 #
 # Before building the container image run:
 #
-# ./mvnw package -Dquarkus.package.type=legacy-jar
+# ./mvnw package -Dquarkus.package.jar.type=legacy-jar
 #
 # Then, build the image with:
 #
@@ -75,7 +75,7 @@
 #   accessed directly. (example: "foo.example.com,bar.example.com")
 #
 ###
-FROM registry.ocp4.example.com:8443/ubi8/openjdk-21:1.19
+FROM registry.access.redhat.com/ubi10/openjdk-25:1.24
 
 ENV LANGUAGE='en_US:en'
 

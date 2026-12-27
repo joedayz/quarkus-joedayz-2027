@@ -1,7 +1,7 @@
 # LAB 6: QUARKUS TESTING
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -36,7 +36,7 @@ El proyecto contiene dos clases de prueba:
 
 ### 3.1. Abre la clase `ExpenseValidationTest`
 
-Ubicada en: `src/test/java/com/utp/training/expenses/ExpenseValidationTest.java`
+Ubicada en: `src/test/java/com/joedayz/training/expenses/ExpenseValidationTest.java`
 
 Esta clase contiene pruebas unitarias que verifican la lógica de validación de gastos:
 - `testExpenseWithMaxAmountIsValid()`: Verifica que un gasto con el monto máximo es válido
@@ -44,7 +44,7 @@ Esta clase contiene pruebas unitarias que verifican la lógica de validación de
 
 ### 3.2. Abre la clase `ExpenseCreationTest`
 
-Ubicada en: `src/test/java/com/utp/training/expenses/ExpenseCreationTest.java`
+Ubicada en: `src/test/java/com/joedayz/training/expenses/ExpenseCreationTest.java`
 
 Esta clase contiene una prueba de integración que actualmente falla intencionalmente.
 
@@ -101,7 +101,7 @@ mvn test
 Reemplaza el contenido del método `testCreateExpense()` con:
 
 ```java
-package edu.utp.training.expenses;
+package com.joedayz.training.expenses;
 
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.Test;

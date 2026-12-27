@@ -27,37 +27,37 @@ New-Item -ItemType Directory -Name start-setup
 ### Linux/Mac
 
 ```bash
-mvn io.quarkus:quarkus-maven-plugin:3.40.1:create \
-  -DprojectGroupId=edu.utp.training \
+mvn io.quarkus:quarkus-maven-plugin:4.0.2.1:create \
+  -DprojectGroupId=com.joedayz.training \
   -DprojectArtifactId=tenther \
-  -DplatformVersion=3.40.1 \
+  -DplatformVersion=4.0.2.1 \
   -Dextensions="quarkus-rest"
 ```
 
 ### Windows (CMD)
 
 ```cmd
-mvn io.quarkus:quarkus-maven-plugin:3.40.1:create ^
-  -DprojectGroupId=edu.utp.training ^
+mvn io.quarkus:quarkus-maven-plugin:4.0.2.1:create ^
+  -DprojectGroupId=com.joedayz.training ^
   -DprojectArtifactId=tenther ^
-  -DplatformVersion=3.40.1 ^
+  -DplatformVersion=4.0.2.1 ^
   -Dextensions="quarkus-rest"
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
-mvn io.quarkus:quarkus-maven-plugin:3.40.1:create `
-  -DprojectGroupId=edu.utp.training `
+mvn io.quarkus:quarkus-maven-plugin:4.0.2.1:create `
+  -DprojectGroupId=com.joedayz.training `
   -DprojectArtifactId=tenther `
-  -DplatformVersion=3.40.1 `
+  -DplatformVersion=4.0.2.1 `
   -Dextensions="quarkus-rest"
 ```
 
 **Alternativa (una sola línea para Windows):**
 
 ```cmd
-mvn io.quarkus:quarkus-maven-plugin:3.40.1:create -DprojectGroupId=edu.utp.training -DprojectArtifactId=tenther -DplatformVersion=3.40.1 -Dextensions="quarkus-rest"
+mvn io.quarkus:quarkus-maven-plugin:4.0.2.1:create -DprojectGroupId=com.joedayz.training -DprojectArtifactId=tenther -DplatformVersion=4.0.2.1 -Dextensions="quarkus-rest"
 ```
 
 ## 3. Navegar al directorio del proyecto
@@ -113,7 +113,7 @@ Invoke-WebRequest http://localhost:8080/hello
 Hello from Quarkus REST
 ```
 
-## 6. Cambiar el archivo de ejemplo `edu.utp.training.GreetingResource`
+## 6. Cambiar el archivo de ejemplo `com.joedayz.training.GreetingResource`
 
 **NOTA:** Cambiar el `@Path("/hello")` a `@Path("/tenther")`
 
@@ -154,7 +154,7 @@ curl http://localhost:8080/tenther/7
 70
 ```
 
-## 8. Actualizar el test `edu.utp.training.GreetingResourceTest`
+## 8. Actualizar el test `com.joedayz.training.GreetingResourceTest`
 
 Al cambiar el recurso en el paso 6, el test generado por defecto (que probaba `/hello` esperando el texto `"Hello from Quarkus REST"`) queda desactualizado y debe adaptarse al nuevo endpoint `/tenther/{number}`.
 
@@ -163,7 +163,7 @@ Al cambiar el recurso en el paso 6, el test generado por defecto (que probaba `/
 ### Antes:
 
 ```java
-package edu.utp.training;
+package com.joedayz.training;
 
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.Test;
@@ -188,7 +188,7 @@ class GreetingResourceTest {
 ### Ahora:
 
 ```java
-package edu.utp.training;
+package com.joedayz.training;
 
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.Test;

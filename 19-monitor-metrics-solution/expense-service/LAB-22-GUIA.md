@@ -1,7 +1,7 @@
 # LAB 22: QUARKUS MONITOR METRICS
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -9,7 +9,7 @@ Este laboratorio te guiará paso a paso para agregar métricas de monitoreo a un
 
 ## Prerrequisitos
 
-- Java 21 o superior
+- Java 25 o superior
 - Maven instalado
 - Docker o Podman instalado
 - Editor de código (VS Code, IntelliJ IDEA, etc.)
@@ -20,9 +20,9 @@ Abre el proyecto `19-monitor-metrics-start` en tu editor favorito.
 
 ### Revisión de la Aplicación
 
-1. **La clase `edu.utp.training.Expense`** implementa una representación básica de un expense (gasto).
-2. **La clase `edu.utp.training.ExpenseResource`** implementa una API CRUD que usa `edu.utp.training.ExpenseService` para persistir los datos.
-3. **La clase `edu.utp.training.ExpenseService`** es responsable de persistir y administrar instancias de `Expense`.
+1. **La clase `com.joedayz.training.Expense`** implementa una representación básica de un expense (gasto).
+2. **La clase `com.joedayz.training.ExpenseResource`** implementa una API CRUD que usa `com.joedayz.training.ExpenseService` para persistir los datos.
+3. **La clase `com.joedayz.training.ExpenseService`** es responsable de persistir y administrar instancias de `Expense`.
 
 ---
 
@@ -624,7 +624,7 @@ podman network rm monitoring
 Aquí está el código completo de `ExpenseResource` con todas las métricas implementadas:
 
 ```java
-package edu.utp.training;
+package com.joedayz.training;
 
 import io.micrometer.core.annotation.Counted;
 import io.micrometer.core.instrument.MeterRegistry;

@@ -1,7 +1,7 @@
 # LAB 5.5: QUARKUS DEVELOP REVIEW - SOLUCIÓN
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -54,7 +54,7 @@ El archivo `pom.xml` incluye todas las dependencias necesarias:
     </dependency>
     <dependency>
         <groupId>io.quarkus</groupId>
-        <artifactId>quarkus-junit5</artifactId>
+        <artifactId>quarkus-junit</artifactId>
         <scope>test</scope>
     </dependency>
     <dependency>
@@ -78,14 +78,14 @@ El archivo `pom.xml` incluye todas las dependencias necesarias:
 - `%dev` indica que estas propiedades solo se aplican en modo desarrollo
 - `drop-and-create` recrea el esquema de base de datos en cada inicio (útil para desarrollo)
 - En producción, usar `none` o `validate`
-- `quarkus.hibernate-orm.database.generation` es el nombre legacy de esta propiedad; sigue funcionando pero está deprecado, usa siempre `quarkus.hibernate-orm.schema-management.strategy`
+- `quarkus.hibernate-orm.database.generation` es el nombre antiguo de esta propiedad; fue eliminado en Quarkus 4, usa `quarkus.hibernate-orm.schema-management.strategy`
 
 ### 3. Entidad Talk
 
-**Archivo:** `src/main/java/com/utp/training/speaker/Talk.java`
+**Archivo:** `src/main/java/com/joedayz/training/speaker/Talk.java`
 
 ```java
-package edu.utp.training.speaker;
+package com.joedayz.training.speaker;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 
@@ -105,10 +105,10 @@ public class Talk extends PanacheEntity {
 
 ### 4. Entidad Speaker
 
-**Archivo:** `src/main/java/com/utp/training/speaker/Speaker.java`
+**Archivo:** `src/main/java/com/joedayz/training/speaker/Speaker.java`
 
 ```java
-package edu.utp.training.speaker;
+package com.joedayz.training.speaker;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 
@@ -134,10 +134,10 @@ public class Speaker extends PanacheEntity {
 
 ### 5. SpeakerResource Completo
 
-**Archivo:** `src/main/java/com/utp/training/speaker/SpeakerResource.java`
+**Archivo:** `src/main/java/com/joedayz/training/speaker/SpeakerResource.java`
 
 ```java
-package edu.utp.training.speaker;
+package com.joedayz.training.speaker;
 
 import io.quarkus.panache.common.Sort;
 import org.eclipse.microprofile.openapi.annotations.Operation;
@@ -251,13 +251,13 @@ docker run -d \
   -e POSTGRES_PASSWORD=developer \
   -e POSTGRES_DB=testing \
   -p 5432:5432 \
-  postgres:15
+  postgres:17
 ```
 
 #### Windows (CMD)
 
 ```cmd
-docker run -d --name dev-postgres -e POSTGRES_USER=developer -e POSTGRES_PASSWORD=developer -e POSTGRES_DB=testing -p 5432:5432 postgres:15
+docker run -d --name dev-postgres -e POSTGRES_USER=developer -e POSTGRES_PASSWORD=developer -e POSTGRES_DB=testing -p 5432:5432 postgres:17
 ```
 
 #### Windows (PowerShell)
@@ -269,7 +269,7 @@ docker run -d `
   -e POSTGRES_PASSWORD=developer `
   -e POSTGRES_DB=testing `
   -p 5432:5432 `
-  postgres:15
+  postgres:17
 ```
 
 ### Iniciar PostgreSQL con Podman
@@ -283,13 +283,13 @@ podman run -d \
   -e POSTGRES_PASSWORD=developer \
   -e POSTGRES_DB=testing \
   -p 5432:5432 \
-  postgres:15
+  postgres:17
 ```
 
 #### Windows (CMD)
 
 ```cmd
-podman run -d --name dev-postgres -e POSTGRES_USER=developer -e POSTGRES_PASSWORD=developer -e POSTGRES_DB=testing -p 5432:5432 postgres:15
+podman run -d --name dev-postgres -e POSTGRES_USER=developer -e POSTGRES_PASSWORD=developer -e POSTGRES_DB=testing -p 5432:5432 postgres:17
 ```
 
 #### Windows (PowerShell)
@@ -301,7 +301,7 @@ podman run -d `
   -e POSTGRES_PASSWORD=developer `
   -e POSTGRES_DB=testing `
   -p 5432:5432 `
-  postgres:15
+  postgres:17
 ```
 
 ### Verificar que PostgreSQL esté corriendo
@@ -747,7 +747,7 @@ podman run -i --rm -p 8080:8080 --network devnet \
 ### Error: "Table does not exist"
 
 **Solución:** 
-- Verifica que `quarkus.hibernate-orm.schema-management.strategy = drop-and-create` esté configurado (el nombre legacy `quarkus.hibernate-orm.database.generation` sigue funcionando, pero está deprecado)
+- Verifica que `quarkus.hibernate-orm.schema-management.strategy = drop-and-create` esté configurado (el nombre antiguo `quarkus.hibernate-orm.database.generation` ya no existe en Quarkus 4)
 - Reinicia la aplicación para que Hibernate cree las tablas
 
 ### Tests fallan

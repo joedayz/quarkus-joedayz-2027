@@ -60,11 +60,11 @@ quarkus.datasource.username=student
 quarkus.datasource.password=student
 
 %dev.quarkus.datasource.devservices.enabled=true
-%dev.quarkus.hibernate-orm.database.generation=update
+%dev.quarkus.hibernate-orm.schema-management.strategy=update
 %dev.quarkus.hibernate-orm.log.sql=true
 
 %test.quarkus.datasource.devservices.enabled=true
-%test.quarkus.hibernate-orm.database.generation=drop-and-create
+%test.quarkus.hibernate-orm.schema-management.strategy=drop-and-create
 ```
 
 Comprueba: `./mvnw quarkus:dev` (aún sin Swagger hasta el paso 2).
@@ -90,6 +90,8 @@ quarkus.otel.traces.sampler=traceidratio
 quarkus.otel.traces.sampler.arg=1
 quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
 quarkus.otel.exporter.otlp.traces.protocol=grpc
+quarkus.otel.metrics.enabled=false
+quarkus.otel.logs.enabled=false
 quarkus.log.console.format=%d{HH:mm:ss} %-5p traceId=%X{traceId}, spanId=%X{spanId} [%c{2.}] (%t) %s%e%n
 
 %test.quarkus.otel.sdk.disabled=true
@@ -104,7 +106,7 @@ Swagger: <http://localhost:8080/q/swagger-ui>
 Úsalo cuando vayas a copiar el proyecto a **`22-student-management-api-solution`** o a desplegar (RDS + variables en GitHub).
 
 ```properties
-%prod.quarkus.hibernate-orm.database.generation=update
+%prod.quarkus.hibernate-orm.schema-management.strategy=update
 %prod.quarkus.datasource.username=student
 %prod.quarkus.datasource.password=${STUDENT_DB_PASSWORD:change-me}
 %prod.quarkus.otel.sdk.disabled=true
@@ -116,10 +118,10 @@ En **prod**, la URL JDBC llega por variable de entorno `QUARKUS_DATASOURCE_JDBC_
 
 ### Paso 4 — `StudentResource.java`
 
-**Ruta:** `src/main/java/edu/utp/quarkus/student/StudentResource.java` — **reemplaza todo**.
+**Ruta:** `src/main/java/com/joedayz/quarkus/student/StudentResource.java` — **reemplaza todo**.
 
 ```java
-package edu.utp.quarkus.student;
+package com.joedayz.quarkus.student;
 
 import io.micrometer.core.annotation.Counted;
 import jakarta.transaction.Transactional;
@@ -209,10 +211,10 @@ public class StudentResource {
 
 ### Paso 5 — `GradeResource.java`
 
-**Ruta:** `src/main/java/edu/utp/quarkus/student/GradeResource.java` — **reemplaza todo**.
+**Ruta:** `src/main/java/com/joedayz/quarkus/student/GradeResource.java` — **reemplaza todo**.
 
 ```java
-package edu.utp.quarkus.student;
+package com.joedayz.quarkus.student;
 
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
@@ -308,10 +310,10 @@ public class GradeResource {
 
 ### Paso 6a — `StudentApiTest.java` (solo el test CRUD)
 
-**Ruta:** `src/test/java/edu/utp/quarkus/student/StudentApiTest.java` — en el repo **ya viene** así; si lo borraste, **reemplaza todo** por esta clase (un solo `@Test`). Cuando los pasos 4–5 estén pegados, `./mvnw test` debe pasar **1** test.
+**Ruta:** `src/test/java/com/joedayz/quarkus/student/StudentApiTest.java` — en el repo **ya viene** así; si lo borraste, **reemplaza todo** por esta clase (un solo `@Test`). Cuando los pasos 4–5 estén pegados, `./mvnw test` debe pasar **1** test.
 
 ```java
-package edu.utp.quarkus.student;
+package com.joedayz.quarkus.student;
 
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
@@ -330,7 +332,7 @@ class StudentApiTest {
         int createdId = given()
                 .contentType(ContentType.JSON)
                 .body("""
-                        {"code":"T-001","fullName":"Test User","email":"test@utp.edu.pe","career":"IS"}
+                        {"code":"T-001","fullName":"Test User","email":"test@example.com","career":"IS"}
                         """)
                 .when().post("/students")
                 .then()
@@ -406,7 +408,7 @@ En el **mismo** archivo, **dentro de la clase** (por ejemplo **antes** del `}` f
         int studentId = given()
                 .contentType(ContentType.JSON)
                 .body("""
-                        {"code":"T-002","fullName":"Other","email":"o@utp.edu.pe","career":"IS"}
+                        {"code":"T-002","fullName":"Other","email":"o@example.com","career":"IS"}
                         """)
                 .when().post("/students")
                 .then()
