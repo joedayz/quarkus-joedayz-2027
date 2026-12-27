@@ -1,7 +1,7 @@
 # LAB 4: QUARKUS PERSISTENT
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -93,7 +93,7 @@ Ubicado en: `expense-service/src/main/resources/application.properties`
 Reemplaza el comentario `# TODO: Add configuration` con:
 
 ```properties
-quarkus.datasource.devservices.image-name=postgres:14.1
+quarkus.datasource.devservices.image-name=postgres:17
 quarkus.hibernate-orm.schema-management.strategy=drop-and-create
 ```
 
@@ -105,7 +105,7 @@ quarkus.hibernate-orm.schema-management.strategy=drop-and-create
 
 ### 5.1. Abre la clase `Associate`
 
-Ubicada en: `expense-service/src/main/java/com/utp/training/model/Associate.java`
+Ubicada en: `expense-service/src/main/java/com/joedayz/training/model/Associate.java`
 
 ### 5.2. Agrega la anotación `@Entity` y extiende `PanacheEntity`
 
@@ -170,7 +170,7 @@ public class Associate extends PanacheEntity {
 
 ### 6.1. Abre la clase `Expense`
 
-Ubicada en: `expense-service/src/main/java/com/utp/training/model/Expense.java`
+Ubicada en: `expense-service/src/main/java/com/joedayz/training/model/Expense.java`
 
 ### 6.2. Agrega la anotación `@Entity` y extiende `PanacheEntity`
 
@@ -259,7 +259,7 @@ public static void update(final Expense expense) throws RuntimeException {
 
 ### 7.1. Abre la clase `ExpenseResource`
 
-Ubicada en: `expense-service/src/main/java/com/utp/training/rest/ExpenseResource.java`
+Ubicada en: `expense-service/src/main/java/com/joedayz/training/rest/ExpenseResource.java`
 
 ### 7.2. Implementa el método `list()` con paginación y ordenamiento
 

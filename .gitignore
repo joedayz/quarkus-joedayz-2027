@@ -24,3 +24,10 @@ buildNumber.properties
 *.iws
 out/
 .shelf/
+
+# macOS
+.DS_Store
+
+# Claves locales
+.env
+.env.*

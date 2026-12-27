@@ -2,7 +2,7 @@
 
 Autor: José Díaz
 
-Github Repo: https://github.com/joedayz/quarkus-utp-2026.git
+Github Repo: https://github.com/joedayz/quarkus-joedayz-2027.git
 
 Este proyecto demuestra cómo implementar autenticación y autorización usando JWT (JSON Web Tokens) en Quarkus con SmallRye JWT.
 
@@ -15,7 +15,7 @@ Este proyecto incluye:
 
 ## Prerrequisitos
 
-- Java 21 o superior
+- Java 25 o superior
 - Maven 3.8+ o usar el wrapper incluido (`mvnw`)
 - Docker o Podman (opcional, para contenedores)
 
@@ -45,21 +45,17 @@ Esto generará los archivos `privateKey.pem` y `publicKey.pem` en:
 
 ### 2. Configurar application.properties
 
-El archivo `src/main/resources/application.properties` debe estar configurado con las rutas correctas a las claves:
+El archivo `src/main/resources/application.properties` ya apunta a las claves generadas en el paso anterior:
 
-#### Windows:
 ```properties
-mp.jwt.verify.issuer = https://example.com/redhattraining
-smallrye.jwt.sign.key.location = C:/Users/<USERNAME>/DO378/secure-jwt/privateKey.pem
-mp.jwt.verify.publickey.location = C:/Users/<USERNAME>/DO378/secure-jwt/publicKey.pem
+mp.jwt.verify.issuer = https://example.com/joedayztraining
+%dev.smallrye.jwt.sign.key.location = ${user.home}/DO378/secure-jwt/privateKey.pem
+%dev.mp.jwt.verify.publickey.location = ${user.home}/DO378/secure-jwt/publicKey.pem
+%prod.smallrye.jwt.sign.key.location = ${user.home}/DO378/secure-jwt/privateKey.pem
+%prod.mp.jwt.verify.publickey.location = ${user.home}/DO378/secure-jwt/publicKey.pem
 ```
 
-#### Linux/Mac:
-```properties
-mp.jwt.verify.issuer = https://example.com/redhattraining
-smallrye.jwt.sign.key.location = ${HOME}/DO378/secure-jwt/privateKey.pem
-mp.jwt.verify.publickey.location = ${HOME}/DO378/secure-jwt/publicKey.pem
-```
+`${user.home}` funciona igual en Windows, Linux y macOS. Las rutas solo aplican a los perfiles `dev` y `prod`: en los tests, Quarkus genera un par de claves temporal, así que puedes ejecutarlos sin crear los archivos.
 
 ## Ejecutar la Aplicación
 
@@ -325,7 +321,7 @@ mvnw.cmd test -Dtest=JwtGeneratorTest
 ./mvnw test -Dtest=JwtGeneratorTest
 ```
 
-Deberías ver: `Tests run: 5, Failures: 0`
+Deberías ver: `Tests run: 8, Failures: 0`
 
 ### Paso 4: Asegurar UserResource
 
@@ -402,7 +398,7 @@ expenses/
 ├── src/
 │   ├── main/
 │   │   ├── java/
-│   │   │   └── com/utp/training/
+│   │   │   └── com/joedayz/training/
 │   │   │       ├── expense/
 │   │   │       │   ├── AdminResource.java
 │   │   │       │   ├── UserResource.java
@@ -418,7 +414,7 @@ expenses/
 │   │       └── Dockerfile.native
 │   └── test/
 │       └── java/
-│           └── com/utp/training/
+│           └── com/joedayz/training/
 │               ├── expense/
 │               │   ├── AdminResourceTest.java
 │               │   └── UserResourceTest.java

@@ -1,17 +1,16 @@
-package com.redhat.smartcity;
+package com.joedayz.smartcity;
 
 import java.util.List;
 import java.util.concurrent.CompletionStage;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.fasterxml.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
 import org.eclipse.microprofile.reactive.messaging.Incoming;
 import org.eclipse.microprofile.reactive.messaging.Message;
-import com.redhat.smartcity.weather.WeatherWarning;
+import com.joedayz.smartcity.weather.WeatherWarning;
 import io.quarkus.logging.Log;
 
 @jakarta.enterprise.context.ApplicationScoped
@@ -26,9 +25,7 @@ public class WeatherWarningsProcessor {
     private final ObjectMapper objectMapper;
 
     public WeatherWarningsProcessor() {
-        this.objectMapper = new ObjectMapper();
-        this.objectMapper.registerModule(new JavaTimeModule());
-        this.objectMapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+        this.objectMapper = new JsonMapper();
     }
 
     @Incoming("weather-warnings")

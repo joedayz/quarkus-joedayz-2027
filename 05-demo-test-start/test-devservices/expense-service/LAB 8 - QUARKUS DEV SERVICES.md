@@ -1,7 +1,7 @@
 # LAB 8: QUARKUS DEV SERVICES
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## 1. Abre el proyecto test-devservices
 
@@ -15,7 +15,7 @@ cd expense-service
 
 ## 2. Crea una anotación personalizada para ejecutar una base de datos PostgreSQL
 
-Crea el archivo `src/test/java/com/utp/training/rest/WithPostgresDB.java`.
+Crea el archivo `src/test/java/com/joedayz/training/rest/WithPostgresDB.java`.
 
 La interfaz de anotación debe tener tres parámetros de tipo String: `name`, `username` y `password`.
 
@@ -24,7 +24,7 @@ El objetivo de esta anotación es cualquier tipo de Java, y debe tener retenció
 La anotación debe lucir como el siguiente código:
 
 ```java
-package edu.utp.training.rest;
+package com.joedayz.training.rest;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -42,14 +42,14 @@ public @interface WithPostgresDB {
 
 ## 3. Crea la clase de recurso de prueba para PostgreSQL
 
-### 3.1. Crea el archivo `src/test/java/com/utp/training/rest/PostgresDBTestResource.java`
+### 3.1. Crea el archivo `src/test/java/com/joedayz/training/rest/PostgresDBTestResource.java`
 
 ### 3.2. La clase de recurso de prueba debe implementar la interfaz `QuarkusTestResourceConfigurableLifecycleManager`
 
 ### 3.3. Debe usar la anotación `WithPostgresDB` como parámetro genérico para esta interfaz
 
 ```java
-package edu.utp.training.rest;
+package com.joedayz.training.rest;
 
 import io.quarkus.test.common.QuarkusTestResourceConfigurableLifecycleManager;
 
@@ -63,7 +63,7 @@ public class PostgresDBTestResource implements
 Agrega los campos privados y el método `init`:
 
 ```java
-package edu.utp.training.rest;
+package com.joedayz.training.rest;
 
 import io.quarkus.test.common.QuarkusTestResourceConfigurableLifecycleManager;
 
@@ -88,7 +88,7 @@ public class PostgresDBTestResource implements
 Agrega los imports necesarios y el campo del contenedor:
 
 ```java
-package edu.utp.training.rest;
+package com.joedayz.training.rest;
 
 import io.quarkus.test.common.QuarkusTestResourceConfigurableLifecycleManager;
 import org.testcontainers.containers.PostgreSQLContainer;
@@ -98,7 +98,7 @@ public class PostgresDBTestResource implements
         QuarkusTestResourceConfigurableLifecycleManager<WithPostgresDB> {
     
     private static final DockerImageName imageName = 
-        DockerImageName.parse("postgres:14.1")
+        DockerImageName.parse("postgres:17")
             .asCompatibleSubstituteFor("postgres");
     
     private static final PostgreSQLContainer<?> DATABASE = 
@@ -159,7 +159,7 @@ public void stop() {
 Al finalizar los pasos 5, 6 y 7, tu clase `PostgresDBTestResource.java` debe verse así:
 
 ```java
-package edu.utp.training.rest;
+package com.joedayz.training.rest;
 
 import io.quarkus.test.common.QuarkusTestResourceConfigurableLifecycleManager;
 import org.testcontainers.containers.PostgreSQLContainer;
@@ -171,7 +171,7 @@ public class PostgresDBTestResource implements
         QuarkusTestResourceConfigurableLifecycleManager<WithPostgresDB> {
     
     private static final DockerImageName imageName = 
-        DockerImageName.parse("postgres:14.1")
+        DockerImageName.parse("postgres:17")
             .asCompatibleSubstituteFor("postgres");
     
     private static final PostgreSQLContainer<?> DATABASE = 
@@ -216,7 +216,7 @@ Pasa la clase recién creada `PostgresDBTestResource` como el parámetro por def
 Actualiza el archivo `WithPostgresDB.java`:
 
 ```java
-package edu.utp.training.rest;
+package com.joedayz.training.rest;
 
 import io.quarkus.test.common.QuarkusTestResource;
 import java.lang.annotation.ElementType;
@@ -237,14 +237,14 @@ public @interface WithPostgresDB {
 
 ## 9. Anota la clase de prueba AssociateResourceTest con la anotación personalizada
 
-Abre el archivo `src/test/java/com/utp/training/rest/AssociateResourceTest.java` y agrega la anotación `@WithPostgresDB` con los siguientes parámetros:
+Abre el archivo `src/test/java/com/joedayz/training/rest/AssociateResourceTest.java` y agrega la anotación `@WithPostgresDB` con los siguientes parámetros:
 
 - `tc-test` → nombre de la base de datos
 - `tc-user` → usuario
 - `tc-pass` → contraseña
 
 ```java
-package edu.utp.training.rest;
+package com.joedayz.training.rest;
 
 import io.quarkus.test.common.http.TestHTTPEndpoint;
 import io.quarkus.test.junit.QuarkusTest;
@@ -254,7 +254,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-import edu.utp.training.model.Associate;
+import com.joedayz.training.model.Associate;
 
 @QuarkusTest
 @TestHTTPEndpoint(AssociateResource.class)
@@ -300,10 +300,10 @@ Deberías ver en la salida del terminal algo como:
 
 ```
 [INFO] TESTS
-[INFO] Running edu.utp.training.rest.AssociateResourceTest
-[# [postgres:15]] (pool-4-thread-1) Creating container for image: postgres:15
-[# [postgres:15]] (pool-4-thread-1) Container postgres:15 is starting: 7a073...
-[# [postgres:15]] (pool-4-thread-1) Container postgres:15 started in PT1.482541461S
+[INFO] Running com.joedayz.training.rest.AssociateResourceTest
+[# [postgres:17]] (pool-4-thread-1) Creating container for image: postgres:17
+[# [postgres:17]] (pool-4-thread-1) Container postgres:17 is starting: 7a073...
+[# [postgres:17]] (pool-4-thread-1) Container postgres:17 started in PT1.482541461S
 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 ```

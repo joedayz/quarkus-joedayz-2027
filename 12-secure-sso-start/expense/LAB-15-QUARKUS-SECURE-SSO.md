@@ -15,7 +15,7 @@ Al finalizar este laboratorio, serás capaz de:
 
 ## Prerrequisitos
 
-- Java 21 o superior
+- Java 25 o superior
 - Maven 3.8+
 - Docker o Podman instalado
 - Conocimientos básicos de Quarkus y REST APIs
@@ -60,10 +60,10 @@ O si prefieres usar Podman directamente:
 podman run -d \
   --name keycloak \
   -p 8888:8080 \
-  -e KEYCLOAK_ADMIN=admin \
-  -e KEYCLOAK_ADMIN_PASSWORD=admin \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
   -v $(pwd)/realm.json:/opt/keycloak/data/import/realm.json:Z \
-  quay.io/keycloak/keycloak:24.0 \
+  quay.io/keycloak/keycloak:26.8.4 \
   start-dev --import-realm
 ```
 
@@ -72,10 +72,10 @@ podman run -d \
 podman run -d `
   --name keycloak `
   -p 8888:8080 `
-  -e KEYCLOAK_ADMIN=admin `
-  -e KEYCLOAK_ADMIN_PASSWORD=admin `
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin `
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin `
   -v ${PWD}/realm.json:/opt/keycloak/data/import/realm.json:Z `
-  quay.io/keycloak/keycloak:24.0 `
+  quay.io/keycloak/keycloak:26.8.4 `
   start-dev --import-realm
 ```
 
@@ -124,13 +124,71 @@ Edita `src/main/resources/application.properties` y configura las siguientes pro
 quarkus.oidc.auth-server-url=http://localhost:8888/realms/quarkus
 quarkus.oidc.client-id=backend-service
 quarkus.oidc.credentials.secret=secret
-quarkus.oidc.tls.verification=none
 
 # Auth settings
 quarkus.security.jaxrs.deny-unannotated-endpoints=true
 ```
 
-### 2.3 Verificar la Configuración del Realm
+### 2.3 Proteger los Endpoints
+
+Anota los métodos de `ExpenseResource` con `@RolesAllowed` (paquete `jakarta.annotation.security`) según esta tabla:
+
+| Método | Rol |
+|--------|-----|
+| `list()` | `read` |
+| `create()` | `modify` |
+| `update()` | `modify` |
+| `delete()` | `delete` |
+
+Por ejemplo:
+
+```java
+@GET
+@RolesAllowed( "read" )
+public List<Expense> list() {
+    return Expense.listAll();
+}
+```
+
+### 2.4 Crear el Endpoint OIDC
+
+Crea la clase `com.joedayz.training.oidc.OidcResource`, que devuelve los roles del usuario autenticado:
+
+```java
+package com.joedayz.training.oidc;
+
+import java.util.Set;
+
+import org.jboss.resteasy.reactive.NoCache;
+
+import io.quarkus.security.identity.SecurityIdentity;
+import jakarta.annotation.security.PermitAll;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+
+@Path( "/oidc" )
+@Produces( MediaType.APPLICATION_JSON )
+public class OidcResource {
+
+    @Inject
+    SecurityIdentity securityIdentity;
+
+    @GET
+    @NoCache
+    @PermitAll
+    public User me() {
+        return new User( securityIdentity.getRoles() );
+    }
+
+    public record User( Set<String> roles ) {
+    }
+}
+```
+
+### 2.5 Verificar la Configuración del Realm
 
 El archivo `realm.json` ya está configurado con:
 

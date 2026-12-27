@@ -11,12 +11,12 @@ En este ejercicio, usarás **reactive messaging** para conectar los servicios **
 ## Repositorio
 
 ```
-https://github.com/joedayz/quarkus-utp-2026.git
+https://github.com/joedayz/quarkus-joedayz-2027.git
 ```
 
 ## Prerequisitos
 
-- Java 17 o superior
+- Java 25 o superior
 - Maven 3.8+
 - Docker y Docker Compose **O** Podman y Podman Compose (para Kafka)
 - Un editor de código (VS Code, IntelliJ IDEA, etc.)
@@ -80,7 +80,6 @@ podman ps
 
 Deberías ver contenedores corriendo para:
 - `joedayz-postgres` (PostgreSQL en puerto 5432)
-- `joedayz-zookeeper` (Zookeeper en puerto 2181)
 - `joedayz-kafka` (Kafka en puerto 9092)
 - `joedayz-kafka-ui` (Kafka UI opcional en puerto 9080)
 
@@ -127,8 +126,8 @@ cd joedayz-bank
 
 Abre el proyecto con tu editor y examina los archivos:
 
-- La clase **edu.utp.training.model.BankAccount** es una entidad Panache que modela una cuenta bancaria.
-- La clase **edu.utp.training.resource.BankAccountsResource** expone dos REST endpoints. Uno para obtener todas las cuentas de la base de datos, y otra que crea nuevas cuentas bancarias.
+- La clase **com.joedayz.training.model.BankAccount** es una entidad Panache que modela una cuenta bancaria.
+- La clase **com.joedayz.training.resource.BankAccountsResource** expone dos REST endpoints. Uno para obtener todas las cuentas de la base de datos, y otra que crea nuevas cuentas bancarias.
 
 ### 2. Agregar Dependencia y Configurar Kafka
 
@@ -155,7 +154,7 @@ Configura un incoming channel con las siguientes propiedades:
 - Establece el nombre del incoming channel a **new-bank-accounts-in**.
 - Usa el kafka topic **bank-account-was-created** para recibir eventos
 - Establece la propiedad **offset.reset** del incoming channel a **earliest**.
-- Deserializa los mensajes entrantes con la clase **edu.utp.training.serde.BankAccountWasCreatedDeserializer**.
+- Deserializa los mensajes entrantes con la clase **com.joedayz.training.serde.BankAccountWasCreatedDeserializer**.
 
 Agrega la siguiente configuración en `application.properties`:
 
@@ -164,7 +163,7 @@ Agrega la siguiente configuración en `application.properties`:
 mp.messaging.incoming.new-bank-accounts-in.connector = smallrye-kafka
 mp.messaging.incoming.new-bank-accounts-in.topic = bank-account-was-created
 mp.messaging.incoming.new-bank-accounts-in.auto.offset.reset = earliest
-mp.messaging.incoming.new-bank-accounts-in.value.deserializer = edu.utp.training.serde.BankAccountWasCreatedDeserializer
+mp.messaging.incoming.new-bank-accounts-in.value.deserializer = com.joedayz.training.serde.BankAccountWasCreatedDeserializer
 ```
 
 #### 2.4. Configurar un Outgoing Channel
@@ -191,13 +190,13 @@ mp.messaging.outgoing.new-bank-accounts-out.value.serializer = io.quarkus.kafka.
 Crea una clase que representa el evento de crear una cuenta bancaria:
 
 - Llama a la clase `BankAccountWasCreated`
-- Crea la entidad en el paquete `edu.utp.training.event`
+- Crea la entidad en el paquete `com.joedayz.training.event`
 - El evento debe tener un `Long id` y `Long balance` como atributos
 
 **Código:**
 
 ```java
-package edu.utp.training.event;
+package com.joedayz.training.event;
 
 public class BankAccountWasCreated {
     public Long id;
@@ -217,14 +216,14 @@ public class BankAccountWasCreated {
 Crear un deserializer que transforma mensajes tipo evento desde Apache Kafka a instancias `BankAccountWasCreated`:
 
 - Llama a la clase `BankAccountWasCreatedDeserializer`
-- Crea la entidad en el paquete `edu.utp.training.serde`
+- Crea la entidad en el paquete `com.joedayz.training.serde`
 
 **Código:**
 
 ```java
-package edu.utp.training.serde;
+package com.joedayz.training.serde;
 
-import edu.utp.training.event.BankAccountWasCreated;
+import com.joedayz.training.event.BankAccountWasCreated;
 import io.quarkus.kafka.client.serialization.ObjectMapperDeserializer;
 
 public class BankAccountWasCreatedDeserializer
@@ -305,7 +304,7 @@ Crea un consumidor de eventos `BankAccountWasCreated` para establecer el tipo de
 
 #### 5.1. Abrir la Clase AccountTypeProcessor
 
-Abre la clase `edu.utp.training.reactive.AccountTypeProcessor`.
+Abre la clase `com.joedayz.training.reactive.AccountTypeProcessor`.
 
 #### 5.2. Actualizar el Método calculateAccountType()
 
@@ -387,10 +386,10 @@ cd ../fraud-detector
 
 Abre el proyecto con tu editor y examina los archivos:
 
-- `edu.utp.training.event.BankAccountWasCreated`: Representa eventos de creación de cuentas bancarias.
-- `edu.utp.training.event.HighRiskAccountWasDetected`: Representa un evento de alto riesgo.
-- `edu.utp.training.event.LowRiskAccountWasDetected`: Representa un evento de bajo riesgo.
-- `edu.utp.training.serde.BankAccountWasCreatedDeserializer`: Un deserializer para eventos `BankAccountWasCreated`.
+- `com.joedayz.training.event.BankAccountWasCreated`: Representa eventos de creación de cuentas bancarias.
+- `com.joedayz.training.event.HighRiskAccountWasDetected`: Representa un evento de alto riesgo.
+- `com.joedayz.training.event.LowRiskAccountWasDetected`: Representa un evento de bajo riesgo.
+- `com.joedayz.training.serde.BankAccountWasCreatedDeserializer`: Un deserializer para eventos `BankAccountWasCreated`.
 - `application.properties`: Define la configuración para incoming channels (llamado `new-bank-accounts-in`) y outgoing channels (llamados `low-risk-alerts-out` y `high-risk-alerts-out`).
 
 ### 7. Crear el Sistema de Detección de Fraude
@@ -403,7 +402,7 @@ Crea un sistema de detección de fraude que procesa eventos `BankAccountWasCreat
 
 #### 7.1. Agregar Emitter para LowRiskAccountWasDetected
 
-Abre la clase `edu.utp.training.reactive.FraudProcessor` y agrega una variable `Emitter` para enviar eventos `LowRiskAccountWasDetected` al channel `low-risk-alerts-out`:
+Abre la clase `com.joedayz.training.reactive.FraudProcessor` y agrega una variable `Emitter` para enviar eventos `LowRiskAccountWasDetected` al channel `low-risk-alerts-out`:
 
 ```java
 @ApplicationScoped

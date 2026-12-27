@@ -53,22 +53,9 @@ You can then execute your native executable with: `./target/parks-1.0.0-SNAPSHOT
 
 If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
 
-## Setup JWT Keys
+## Claves JWT
 
-This project requires RSA keys for signing and verifying JWT tokens. See [SETUP-JWT-KEYS.md](SETUP-JWT-KEYS.md) for detailed instructions.
-
-Quick setup:
-
-**Windows:**
-```cmd
-generate-jwt-keys.bat
-```
-*Requires OpenSSL installed. See SETUP-JWT-KEYS.md for installation instructions.*
-
-**Linux/Mac:**
-```bash
-./generate-jwt-keys.sh
-```
+En los modos dev y test, Quarkus genera un par de claves temporal. En `prod`, define `JWT_PRIVATE_KEY` y `JWT_PUBLIC_KEY` con la ruta de tus claves. Consulta el paso 9 de la guía.
 
 ## Related Guides
 

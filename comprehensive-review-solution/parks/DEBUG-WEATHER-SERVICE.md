@@ -67,18 +67,18 @@ El cliente REST reactivo podría necesitar configuración adicional.
 ## Logs esperados (si funciona correctamente)
 
 ```
-INFO [com.redhat.smartcity.ParkGuard] Checking weather for park 1 (Vondelpark) in city: Amsterdam
-INFO [com.redhat.smartcity.ParkGuard] Received 2 weather warnings for Amsterdam
+INFO [com.joedayz.smartcity.ParkGuard] Checking weather for park 1 (Vondelpark) in city: Amsterdam
+INFO [com.joedayz.smartcity.ParkGuard] Received 2 weather warnings for Amsterdam
 ```
 
 ## Logs esperados (si hay error)
 
 ```
-ERROR [com.redhat.smartcity.ParkGuard] Error calling weather service for park 1 (Vondelpark): [mensaje de error específico]
+ERROR [com.joedayz.smartcity.ParkGuard] Error calling weather service for park 1 (Vondelpark): [mensaje de error específico]
 ```
 
 O si se activa el fallback:
 ```
-WARN [com.redhat.smartcity.ParkGuard] Weather service is not reachable. Assuming no weather warnings are active for park 1 (Vondelpark).
+WARN [com.joedayz.smartcity.ParkGuard] Weather service is not reachable. Assuming no weather warnings are active for park 1 (Vondelpark).
 ```
 

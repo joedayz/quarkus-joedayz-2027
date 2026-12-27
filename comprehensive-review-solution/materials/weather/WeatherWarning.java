@@ -1,4 +1,4 @@
-package com.redhat.smartcity.weather;
+package com.joedayz.smartcity.weather;
 
 import java.time.LocalDateTime;
 

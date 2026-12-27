@@ -1,12 +1,13 @@
 # 25-whats-new-quarkus
 
-Demo de las novedades de Quarkus entre la plataforma **3.34** y la **3.40** (la
-version usada en el resto de proyectos nuevos de este curso: `22`, `23` y `24`),
-cubriendo tanto los anuncios de cada release como las actualizaciones de
-componentes del ecosistema resaltadas para la 3.40.
+Demo de las novedades recientes de Quarkus. El proyecto corre en **Quarkus 4.0.2.1** y
+**Java 25**; las funciones que muestra se introdujeron entre la 3.34 y la 3.40, y siguen
+vigentes en la 4.0. LangChain4j y MCP Server usan las versiones que fija la plataforma
+(2.0.0 y 3.0.0.Beta1 en la 4.0.2.1).
 
 Fuentes oficiales:
 
+- [Quarkus 4.0](https://quarkus.io/blog/quarkus-4-0-released/) y su [guía de migración](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-4.0)
 - [Quarkus 3.34 - Enhancements all around](https://quarkus.io/blog/quarkus-3-34-released/)
 - [Quarkus 3.35 - JAR tree-shaking, PGO for native, Semeru AOT, @Transactional for Hibernate Reactive, and more](https://quarkus.io/blog/quarkus-3-35-released/)
 - [Quarkus 3.36 - Quarkus Signals, embedded SBOMs, OIDC SPIFFE authentication, and more](https://quarkus.io/blog/quarkus-3-36-released/)
@@ -19,9 +20,9 @@ Fuentes oficiales:
 
 | Feature | Release | Donde esta en el codigo |
 |---|---|---|
-| Eviccion por peso en la cache L2 Caffeine de Hibernate ORM | 3.38 | [`Curso`](src/main/java/edu/utp/quarkus/whatsnew/model/Curso.java), [`CursoWeigher`](src/main/java/edu/utp/quarkus/whatsnew/cache/CursoWeigher.java), [`application.properties`](src/main/resources/application.properties) |
-| Quarkus MCP Server 2.0.1 (component upgrade destacado en 3.40) | 3.40 | [`CursoMcpTools`](src/main/java/edu/utp/quarkus/whatsnew/mcp/CursoMcpTools.java) |
-| Quarkus LangChain4j 1.13.3 sobre AWS Bedrock (component upgrade destacado en 3.40) | 3.40 | [`CourseAdvisor`](src/main/java/edu/utp/quarkus/whatsnew/ai/CourseAdvisor.java), [`CourseAdvisorResource`](src/main/java/edu/utp/quarkus/whatsnew/resource/CourseAdvisorResource.java) |
+| Eviccion por peso en la cache L2 Caffeine de Hibernate ORM | 3.38 | [`Curso`](src/main/java/com/joedayz/quarkus/whatsnew/model/Curso.java), [`CursoWeigher`](src/main/java/com/joedayz/quarkus/whatsnew/cache/CursoWeigher.java), [`application.properties`](src/main/resources/application.properties) |
+| Quarkus MCP Server (component upgrade destacado en 3.40) | 3.40 | [`CursoMcpTools`](src/main/java/com/joedayz/quarkus/whatsnew/mcp/CursoMcpTools.java) |
+| Quarkus LangChain4j sobre AWS Bedrock (component upgrade destacado en 3.40) | 3.40 | [`CourseAdvisor`](src/main/java/com/joedayz/quarkus/whatsnew/ai/CourseAdvisor.java), [`CourseAdvisorResource`](src/main/java/com/joedayz/quarkus/whatsnew/resource/CourseAdvisorResource.java) |
 
 ### 1. Cache L2 con eviccion por peso (3.38)
 
@@ -32,7 +33,7 @@ puede limitar por **peso estimado** con:
 
 ```properties
 quarkus.hibernate-orm.cache."cursos".memory.maximum-weight=5000
-quarkus.hibernate-orm.cache."cursos".memory.weigher-class=edu.utp.quarkus.whatsnew.cache.CursoWeigher
+quarkus.hibernate-orm.cache."cursos".memory.weigher-class=com.joedayz.quarkus.whatsnew.cache.CursoWeigher
 ```
 
 `CursoWeigher` implementa `com.github.benmanes.caffeine.cache.Weigher` y asigna
@@ -50,9 +51,9 @@ curl http://localhost:8080/cursos/1   # segunda llamada: resuelta desde la cache
 Con `quarkus.hibernate-orm.log.sql=true` veras un solo `select` en los logs
 aunque hagas la peticion varias veces.
 
-### 2. Quarkus MCP Server 2.0.1 (upgrade de componente en 3.40)
+### 2. Quarkus MCP Server (upgrade de componente en 3.40)
 
-[`CursoMcpTools`](src/main/java/edu/utp/quarkus/whatsnew/mcp/CursoMcpTools.java)
+[`CursoMcpTools`](src/main/java/com/joedayz/quarkus/whatsnew/mcp/CursoMcpTools.java)
 es un bean CDI normal cuyos metodos anotados con `@Tool` se exponen
 automaticamente como herramientas de [MCP](https://modelcontextprotocol.io/)
 (Model Context Protocol) gracias a la dependencia `quarkus-mcp-server-http`.
@@ -61,9 +62,9 @@ descubrir y llamar `listarCursos` o `buscarCursoPorNombre` sin que hayamos
 escrito ningun codigo de protocolo. Revisa la consola de `quarkus:dev` al
 arrancar para ver el endpoint MCP expuesto.
 
-### 3. Quarkus LangChain4j 1.13.3 + AWS Bedrock (upgrade de componente en 3.40)
+### 3. Quarkus LangChain4j + AWS Bedrock (upgrade de componente en 3.40)
 
-[`CourseAdvisor`](src/main/java/edu/utp/quarkus/whatsnew/ai/CourseAdvisor.java)
+[`CourseAdvisor`](src/main/java/com/joedayz/quarkus/whatsnew/ai/CourseAdvisor.java)
 usa `@RegisterAiService` (Quarkus LangChain4j) para declarar un asistente de IA
 en un par de lineas, sin construir manualmente el request/response de Bedrock
 como en `BedrockService` del modulo
@@ -109,7 +110,7 @@ proyecto de clase. Se documentan para referencia del curso:
 
 ## Requisitos
 
-- Java 21 y Maven (igual que el resto del curso).
+- Java 25 y Maven (igual que el resto del curso).
 - Para el endpoint `/advisor/recommend`: credenciales de AWS con acceso a
   Bedrock, igual que en `24-aws-genai-bedrock-*`.
 - El resto de la demo (cache L2, catalogo REST, herramientas MCP) funciona sin
@@ -137,7 +138,7 @@ The application is now runnable using `java -jar target/quarkus-app/quarkus-run.
 
 If you want to build an _über-jar_, execute the following command:
 ```shell script
-./mvnw package -Dquarkus.package.type=uber-jar
+./mvnw package -Dquarkus.package.jar.type=uber-jar
 ```
 
 The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.

@@ -1,7 +1,7 @@
 # LAB 5.5: QUARKUS DEVELOP REVIEW
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -85,13 +85,13 @@ docker run -d \
   -e POSTGRES_PASSWORD=developer \
   -e POSTGRES_DB=testing \
   -p 5432:5432 \
-  postgres:15
+  postgres:17
 ```
 
 #### Windows (CMD)
 
 ```cmd
-docker run -d --name dev-postgres -e POSTGRES_USER=developer -e POSTGRES_PASSWORD=developer -e POSTGRES_DB=testing -p 5432:5432 postgres:15
+docker run -d --name dev-postgres -e POSTGRES_USER=developer -e POSTGRES_PASSWORD=developer -e POSTGRES_DB=testing -p 5432:5432 postgres:17
 ```
 
 #### Windows (PowerShell)
@@ -103,7 +103,7 @@ docker run -d `
   -e POSTGRES_PASSWORD=developer `
   -e POSTGRES_DB=testing `
   -p 5432:5432 `
-  postgres:15
+  postgres:17
 ```
 
 ### 4.2. Alternativa usando Podman
@@ -117,13 +117,13 @@ podman run -d \
   -e POSTGRES_PASSWORD=developer \
   -e POSTGRES_DB=testing \
   -p 5432:5432 \
-  postgres:15
+  postgres:17
 ```
 
 #### Windows (CMD)
 
 ```cmd
-podman run -d --name dev-postgres -e POSTGRES_USER=developer -e POSTGRES_PASSWORD=developer -e POSTGRES_DB=testing -p 5432:5432 postgres:15
+podman run -d --name dev-postgres -e POSTGRES_USER=developer -e POSTGRES_PASSWORD=developer -e POSTGRES_DB=testing -p 5432:5432 postgres:17
 ```
 
 #### Windows (PowerShell)
@@ -135,7 +135,7 @@ podman run -d `
   -e POSTGRES_PASSWORD=developer `
   -e POSTGRES_DB=testing `
   -p 5432:5432 `
-  postgres:15
+  postgres:17
 ```
 
 ### 4.3. Verificar que PostgreSQL esté corriendo
@@ -185,18 +185,18 @@ Agrega las siguientes propiedades:
 
 **NOTA:** El prefijo `%dev` indica que estas propiedades solo se aplican en el perfil de desarrollo.
 
-**NOTA:** `quarkus.hibernate-orm.database.generation` es una propiedad legacy. Sigue funcionando, pero está deprecada; usa siempre `quarkus.hibernate-orm.schema-management.strategy` (mismos valores: `drop-and-create`, `create`, `update`, `validate`, `none`).
+**NOTA:** `quarkus.hibernate-orm.database.generation` fue eliminada en Quarkus 4; usa `quarkus.hibernate-orm.schema-management.strategy` (mismos valores: `drop-and-create`, `create`, `update`, `validate`, `none`).
 
 ## 6. Crear la entidad Talk
 
 ### 6.1. Crea la clase `Talk.java`
 
-Crea un nuevo archivo en: `develop-review/src/main/java/com/utp/training/speaker/Talk.java`
+Crea un nuevo archivo en: `develop-review/src/main/java/com/joedayz/training/speaker/Talk.java`
 
 ### 6.2. Implementa la entidad Talk
 
 ```java
-package edu.utp.training.speaker;
+package com.joedayz.training.speaker;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 
@@ -213,14 +213,14 @@ public class Talk extends PanacheEntity {
 
 ### 7.1. Abre la clase `Speaker.java`
 
-Ubicada en: `develop-review/src/main/java/com/utp/training/speaker/Speaker.java`
+Ubicada en: `develop-review/src/main/java/com/joedayz/training/speaker/Speaker.java`
 
 ### 7.2. Convierte Speaker a entidad JPA
 
 Reemplaza el contenido completo con:
 
 ```java
-package edu.utp.training.speaker;
+package com.joedayz.training.speaker;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 
@@ -248,7 +248,7 @@ public class Speaker extends PanacheEntity {
 
 ### 8.1. Abre la clase `SpeakerResource.java`
 
-Ubicada en: `develop-review/src/main/java/com/utp/training/speaker/SpeakerResource.java`
+Ubicada en: `develop-review/src/main/java/com/joedayz/training/speaker/SpeakerResource.java`
 
 ### 8.2. Actualiza los imports
 
@@ -374,7 +374,7 @@ Ya no es necesaria porque Panache maneja la persistencia.
 Tu `SpeakerResource` debería verse así:
 
 ```java
-package edu.utp.training.speaker;
+package com.joedayz.training.speaker;
 
 import io.quarkus.panache.common.Sort;
 import org.eclipse.microprofile.openapi.annotations.Operation;

@@ -1,7 +1,7 @@
 # LAB 5: QUARKUS NATIVE
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -30,8 +30,8 @@ El módulo `expense-function` contiene:
 Abre el archivo `expense-function/src/main/resources/application.properties`:
 
 ```properties
-quarkus.native.builder-image=quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-21
-quarkus.jib.base-native-image=quay.io/quarkus/quarkus-micro-image:2.0
+quarkus.native.builder-image=quay.io/quarkus/ubi10-quarkus-mandrel-builder-image:jdk-25
+quarkus.jib.base-native-image=quay.io/quarkus/ubi10-quarkus-micro-image:2.0
 
 quarkus.native.container-build=true
 quarkus.native.container-runtime=podman
@@ -220,7 +220,7 @@ Invoke-WebRequest -Uri http://localhost:8080/expenses -Method GET | Select-Objec
 El archivo `expense-function/src/main/docker/Dockerfile.native` contiene:
 
 ```dockerfile
-FROM registry.access.redhat.com/ubi9/ubi-minimal:9.5
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.2
 WORKDIR /work/
 RUN chown 1001 /work \
     && chmod "g+rwX" /work \
@@ -603,7 +603,7 @@ quarkus.container-image.group=joedayz
 quarkus.container-image.name=expense-function
 quarkus.native.container-build=true
 quarkus.native.container-runtime=podman
-quarkus.native.builder-image=quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-25
+quarkus.native.builder-image=quay.io/quarkus/ubi10-quarkus-mandrel-builder-image:jdk-25
 ```
 
 Pasos:
@@ -619,6 +619,32 @@ Notas:
 - La etiqueta es `1.0.0-SNAPSHOT`, no `latest`. Sin el nombre completo (`localhost/...:tag`) Podman busca en Docker Hub y falla con `manifest unknown`.
 - Si aparece `loading registries configuration ... toml`, revisa que `~/.config/containers/registries.conf` sea TOML válido (sin líneas sueltas).
 - Mac Intel genera `amd64` (compatible con AWS Lambda x86_64). En Apple Silicon sería `arm64`.
+
+## Solución de problemas
+
+### `Failed to get GraalVM version` con Podman 6
+
+Si en el log aparece también `conflicts with other mappings: invalid mappings specified`, tu versión de Podman no acepta la forma en que Quarkus inicia el contenedor. Separa el proceso en dos pasos: primero genera las fuentes y después ejecuta el compilador.
+
+```bash
+./mvnw clean package -Dnative -Dquarkus.native.sources-only=true -Dquarkus.container-image.build=false
+
+podman run --rm --user 0 \
+  -v "$(pwd)/target/native-sources:/work" -w /work \
+  quay.io/quarkus/ubi10-quarkus-mandrel-builder-image:jdk-25 @native-image.args
+
+cp target/native-sources/*-runner target/
+```
+
+A partir de aquí, continúa con la creación de la imagen de contenedor.
+
+### `Out of date version of GraalVM or Mandrel detected`
+
+Ocurre al compilar sin contenedor. Quarkus 4.0.2.1 pide GraalVM o Mandrel **25.0.4** o superior. Actualízalo o usa `-Dquarkus.native.container-build=true`.
+
+### `cannot execute binary file` en macOS o Windows
+
+El ejecutable creado en un contenedor es para Linux. Ejecútalo dentro de una imagen de contenedor, no directamente en tu equipo.
 
 ## Resumen
 

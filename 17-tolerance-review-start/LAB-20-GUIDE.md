@@ -1,7 +1,7 @@
 # LAB 20: QUARKUS TOLERANCE REVIEW
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Descripción del Proyecto
 
@@ -21,7 +21,7 @@ Para completar este laboratorio hay que asegurarnos que el servicio session pase
 
 ## Requisitos Previos
 
-- Java 21 o superior
+- Java 25 o superior
 - Maven 3.8+ instalado o usar el wrapper incluido (`mvnw` o `mvnw.cmd`)
 - Acceso al proyecto `17-tolerance-review-start`
 
@@ -41,12 +41,12 @@ Retorna las siguientes respuestas:
 
 #### 1.1 Implementar LivenessCheck
 
-Abre el archivo `src/main/java/com/utp/training/conference/session/LivenessCheck.java` e implementa la interface `HealthCheck`. Agrega la anotación `@Liveness`.
+Abre el archivo `src/main/java/com/joedayz/training/conference/session/LivenessCheck.java` e implementa la interface `HealthCheck`. Agrega la anotación `@Liveness`.
 
 **Código a implementar:**
 
 ```java
-package edu.utp.training.conference.session;
+package com.joedayz.training.conference.session;
 
 import org.eclipse.microprofile.health.HealthCheck;
 import org.eclipse.microprofile.health.HealthCheckResponse;
@@ -66,12 +66,12 @@ public class LivenessCheck implements HealthCheck {
 
 #### 1.2 Implementar ReadinessCheck
 
-Abre el archivo `src/main/java/com/utp/training/conference/session/ReadinessCheck.java` e implementa la interface `HealthCheck`. Agrega la anotación `@Readiness`.
+Abre el archivo `src/main/java/com/joedayz/training/conference/session/ReadinessCheck.java` e implementa la interface `HealthCheck`. Agrega la anotación `@Readiness`.
 
 **Código a implementar:**
 
 ```java
-package edu.utp.training.conference.session;
+package com.joedayz.training.conference.session;
 
 import org.eclipse.microprofile.health.HealthCheck;
 import org.eclipse.microprofile.health.HealthCheckResponse;
@@ -121,7 +121,7 @@ Luego configurar el endpoint para responder sin enviar requests al servicio spea
 
 #### 2.1 Implementar allSessionsFallback
 
-Abre el archivo `src/main/java/com/utp/training/conference/session/SessionResource.java`.
+Abre el archivo `src/main/java/com/joedayz/training/conference/session/SessionResource.java`.
 
 Implementa el método `allSessionsFallback`:
 
@@ -476,7 +476,7 @@ Especifica un timeout máximo para la ejecución de un método.
 
 ### Error de compilación
 
-Asegúrate de tener Java 21 instalado:
+Asegúrate de tener Java 25 instalado:
 ```bash
 java -version
 ```

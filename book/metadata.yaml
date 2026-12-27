@@ -1,0 +1,14 @@
+title: "Microservicios cloud-native con Quarkus 4, Java 25 e IA"
+author: "José Díaz · JoeDayz Academy"
+lang: es
+toc: true
+toc-depth: 2
+toc-title: "Contenido"
+documentclass: report
+geometry: margin=2.3cm
+colorlinks: true
+fontsize: 11pt
+header-includes:
+  - |
+    \usepackage{fvextra}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,fontsize=\footnotesize,commandchars=\\\{\}}

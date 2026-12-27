@@ -71,7 +71,7 @@ Easily start your REST Web Services
 ### Paso 1
 
 #false : usa tu graalvm o mandrel local
-#true : usa el native builder image: ubi-quarkus-mandrel-builder-image:jdk-21
+#true : usa el native builder image: ubi10-quarkus-mandrel-builder-image:jdk-25
 quarkus.native.container-build=true
 
 quarkus.native.container-runtime = podman

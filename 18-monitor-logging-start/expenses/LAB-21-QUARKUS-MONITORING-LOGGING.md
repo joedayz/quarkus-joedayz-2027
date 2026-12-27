@@ -2,7 +2,7 @@
 
 **Autor:** José Díaz
 
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 Abre el proyecto `18-monitor-logging-start`
 
@@ -95,7 +95,7 @@ Retorna a la terminal donde la aplicación está ejecutándose y verifica que la
 
 ```
 ...output omitted...
-ERROR [edu.utp.training.expense.ExpensesResource] {executor-thread-0} Expense not found: none
+ERROR [com.joedayz.training.expense.ExpensesResource] {executor-thread-0} Expense not found: none
 ```
 
 ## 3. Loguear Mensajes de Debug y Ajustar el Log Level
@@ -195,7 +195,7 @@ Verifica que el mensaje de DEBUG es mostrado en la consola de la aplicación:
 DEBUG [io.qua.arc.run.BeanContainerImpl] (Quarkus Main Thread) No matching bean ...
 DEBUG [io.qua.arc.run.BeanContainerImpl] (Quarkus Main Thread) No matching bean ...
 ...output omitted...
-DEBUG [edu.utp.training.expense.ExpensesResource] (executor-thread-0) Getting expense joel-2
+DEBUG [com.joedayz.training.expense.ExpensesResource] (executor-thread-0) Getting expense joel-2
 ```
 
 Observa que la aplicación podría mostrar mensajes de debug que no son relevantes para este ejercicio.
@@ -212,10 +212,10 @@ quarkus.log.level=INFO
 
 ### b. Configurar el Log Level DEBUG para el Paquete Específico
 
-En el mismo archivo, agrega la siguiente línea para establecer el log level de la categoría `edu.utp.training.expense` a `DEBUG`:
+En el mismo archivo, agrega la siguiente línea para establecer el log level de la categoría `com.joedayz.training.expense` a `DEBUG`:
 
 ```properties
-quarkus.log.category."edu.utp.training.expense".level=DEBUG
+quarkus.log.category."com.joedayz.training.expense".level=DEBUG
 ```
 
 ### c. Reejecutar el Request
@@ -239,14 +239,14 @@ podman run --rm --network host curlimages/curl:latest -s http://localhost:8080/e
 
 ### d. Verificar los Logs
 
-Verifica que los logs de la aplicación muestran solo mensajes de debug generados en el paquete `edu.utp.training.expense`:
+Verifica que los logs de la aplicación muestran solo mensajes de debug generados en el paquete `com.joedayz.training.expense`:
 
 ```
 ...output omitted...
 INFO [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
 INFO [io.quarkus] (Quarkus Main Thread) Installed features: [...]
 INFO [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Live reload total time ...
-DEBUG [edu.utp.training.expense.ExpensesResource] (executor-thread-0) Getting expense joel-2
+DEBUG [com.joedayz.training.expense.ExpensesResource] (executor-thread-0) Getting expense joel-2
 ```
 
 ## 5. Personalizar el Logging en Modo de Desarrollo
@@ -260,7 +260,7 @@ Agrega las siguientes líneas al archivo `application.properties`:
 **Mac/Linux:**
 ```properties
 %dev.quarkus.log.file.enabled=true
-%dev.quarkus.log.file.path=$HOME/DO378/monitor-logging/dev.logs
+%dev.quarkus.log.file.path=${user.home}/DO378/monitor-logging/dev.logs
 %dev.quarkus.log.file.format=%d %-5p [%F] %m%n
 %dev.quarkus.log.file.rotation.rotate-on-boot=false
 ```
@@ -268,7 +268,7 @@ Agrega las siguientes líneas al archivo `application.properties`:
 **Windows:**
 ```properties
 %dev.quarkus.log.file.enabled=true
-%dev.quarkus.log.file.path=C:\\Users\\josed\\DO378\\monitor-logging\\dev.logs
+%dev.quarkus.log.file.path=${user.home}/DO378/monitor-logging/dev.logs
 %dev.quarkus.log.file.format=%d %-5p [%F] %m%n
 %dev.quarkus.log.file.rotation.rotate-on-boot=false
 ```

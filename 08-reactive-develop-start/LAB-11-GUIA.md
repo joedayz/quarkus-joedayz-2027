@@ -20,7 +20,7 @@
 
 Antes de comenzar, asegúrate de tener instalado:
 
-- **Java 21** o superior
+- **Java 25** o superior
 - **Maven 3.8+** (o usar el wrapper incluido)
 - **Docker** o **Podman** (para ejecutar PostgreSQL)
 - **Git** (opcional, para clonar el repositorio)
@@ -148,7 +148,7 @@ Edita el archivo `src/main/resources/application.properties`:
 #### Opción 1: Usar imagen pública de PostgreSQL
 
 ```properties
-quarkus.datasource.devservices.image-name=postgres:14.1
+quarkus.datasource.devservices.image-name=postgres:17
 ```
 
 
@@ -177,10 +177,10 @@ type src/main/resources/application.properties
 
 ### Paso 7: Revisar la Entidad Suggestion
 
-Abre el archivo `src/main/java/com/utp/training/Suggestion.java` y verifica que tenga la siguiente estructura:
+Abre el archivo `src/main/java/com/joedayz/training/Suggestion.java` y verifica que tenga la siguiente estructura:
 
 ```java
-package edu.utp.training;
+package com.joedayz.training;
 
 import io.quarkus.hibernate.reactive.panache.PanacheEntity;
 import jakarta.persistence.Entity;
@@ -204,7 +204,7 @@ public class Suggestion extends PanacheEntity {
 
 ### Paso 8: Implementar Endpoints en SuggestionResource
 
-Abre el archivo `src/main/java/com/utp/training/SuggestionResource.java` y agrega los siguientes métodos:
+Abre el archivo `src/main/java/com/joedayz/training/SuggestionResource.java` y agrega los siguientes métodos:
 
 #### 8.1: Agregar Imports Necesarios
 
@@ -263,7 +263,7 @@ public Multi<Suggestion> list() {
 El archivo `SuggestionResource.java` completo debería verse así:
 
 ```java
-package edu.utp.training;
+package com.joedayz.training;
 
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.Multi;
@@ -299,6 +299,7 @@ public class SuggestionResource {
     }
 
     @DELETE
+    @WithTransaction
     public Uni<Long> deleteAll() {
         return Suggestion.deleteAll();
     }
@@ -772,19 +773,19 @@ podman ps
 **Solución 2:** Verifica la configuración en `application.properties`:
 
 ```properties
-quarkus.datasource.devservices.image-name=postgres:14.1
+quarkus.datasource.devservices.image-name=postgres:17
 ```
 
 **Solución 3:** Si estás usando un registro privado, asegúrate de estar autenticado:
 
 #### Docker:
 ```bash
-docker login registry.ocp4.example.com:8443
+docker login docker.io
 ```
 
 #### Podman:
 ```bash
-podman login registry.ocp4.example.com:8443
+podman login docker.io
 ```
 
 ### Problema 4: Error al compilar nativo
@@ -838,7 +839,7 @@ mvnw.cmd test -X
 ```java
 @GET
 public Multi<Suggestion> list() {
-    return Suggestion.<Suggestion>listAll()
+    return Panache.withSession(() -> Suggestion.<Suggestion>listAll())
             .onItem().transformToMulti(list -> Multi.createFrom().iterable(list));
 }
 ```

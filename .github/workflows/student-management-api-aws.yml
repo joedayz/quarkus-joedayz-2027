@@ -11,7 +11,7 @@
 #              STUDENT_DB_PASSWORD — Secret (recomendado) o Variable del mismo nombre; sin valor el contenedor no autentica contra RDS.
 #
 # En ejecución manual sin «Solo ECR»: el workflow falla si faltan ECS_CLUSTER / ECS_SERVICE (para no confundir la demo con solo ECR).
-# Push a main: si faltan esas variables, solo se publica en ECR (útil en forks); en el curso UTP deben estar definidas para desplegar en ECS.
+# Push a main: si faltan esas variables, solo se publica en ECR (útil en forks); en el curso deben estar definidas para desplegar en ECS.
 
 name: Student Management API — Demo AWS (GitHub Actions → ECR → ECS)
 
@@ -66,10 +66,10 @@ jobs:
             exit 1
           fi
 
-      - name: Set up JDK 21
+      - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
-          java-version: "21"
+          java-version: "25"
           distribution: temurin
           cache: maven
           cache-dependency-path: ${{ env.PROJECT_DIR }}/pom.xml

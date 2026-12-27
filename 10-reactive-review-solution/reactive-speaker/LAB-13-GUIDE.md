@@ -1,7 +1,7 @@
 # LAB 13: QUARKUS REACTIVE REVIEW
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -113,7 +113,7 @@ Agrega la siguiente configuración para el canal `new-speakers-in`:
 mp.messaging.incoming.new-speakers-in.connector=smallrye-kafka
 mp.messaging.incoming.new-speakers-in.topic=speaker-was-created
 mp.messaging.incoming.new-speakers-in.auto.offset.reset=earliest
-mp.messaging.incoming.new-speakers-in.value.deserializer=edu.utp.training.serde.SpeakerWasCreatedDeserializer
+mp.messaging.incoming.new-speakers-in.value.deserializer=com.joedayz.training.serde.SpeakerWasCreatedDeserializer
 ```
 
 **Explicación:**
@@ -159,13 +159,13 @@ Tu archivo `application.properties` debería verse así:
 
 ```properties
 # Dev Services
-quarkus.datasource.devservices.image-name=registry.ocp4.example.com:8443/redhattraining/do378-postgres:14.1
+quarkus.datasource.devservices.image-name=docker.io/library/postgres:17
 
 # Incoming Channels
 mp.messaging.incoming.new-speakers-in.connector=smallrye-kafka
 mp.messaging.incoming.new-speakers-in.topic=speaker-was-created
 mp.messaging.incoming.new-speakers-in.auto.offset.reset=earliest
-mp.messaging.incoming.new-speakers-in.value.deserializer=edu.utp.training.serde.SpeakerWasCreatedDeserializer
+mp.messaging.incoming.new-speakers-in.value.deserializer=com.joedayz.training.serde.SpeakerWasCreatedDeserializer
 
 # Outgoing Channels
 mp.messaging.outgoing.new-speakers-out.connector=smallrye-kafka
@@ -187,7 +187,7 @@ mp.messaging.outgoing.upstream-members-out.value.serializer=io.quarkus.kafka.cli
 
 **Para Docker Hub:**
 ```properties
-quarkus.datasource.devservices.image-name=postgres:14.1
+quarkus.datasource.devservices.image-name=postgres:17
 ```
 
 **Para Podman (si no tienes acceso al registro):**
@@ -206,27 +206,27 @@ Necesitamos crear una clase deserializer para convertir los mensajes de Kafka en
 
 **Windows (PowerShell):**
 ```powershell
-New-Item -ItemType Directory -Path "src\main\java\com\utp\training\serde" -Force
+New-Item -ItemType Directory -Path "src\main\java\com\joedayz\training\serde" -Force
 ```
 
 **Windows (CMD):**
 ```cmd
-mkdir src\main\java\com\utp\training\serde
+mkdir src\main\java\com\joedayz\training\serde
 ```
 
 **Linux/Mac:**
 ```bash
-mkdir -p src/main/java/com/utp/training/serde
+mkdir -p src/main/java/com/joedayz/training/serde
 ```
 
 ### 4.2. Crear la Clase SpeakerWasCreatedDeserializer
 
-Crea el archivo `src/main/java/com/utp/training/serde/SpeakerWasCreatedDeserializer.java` con el siguiente contenido:
+Crea el archivo `src/main/java/com/joedayz/training/serde/SpeakerWasCreatedDeserializer.java` con el siguiente contenido:
 
 ```java
-package edu.utp.training.serde;
+package com.joedayz.training.serde;
 
-import edu.utp.training.event.SpeakerWasCreated;
+import com.joedayz.training.event.SpeakerWasCreated;
 import io.quarkus.kafka.client.serialization.ObjectMapperDeserializer;
 
 public class SpeakerWasCreatedDeserializer
@@ -250,7 +250,7 @@ Modificaremos la clase `SpeakerResource` para agregar un endpoint POST que:
 
 ### 5.1. Abrir SpeakerResource.java
 
-Abre el archivo: `src/main/java/com/utp/training/resource/SpeakerResource.java`
+Abre el archivo: `src/main/java/com/joedayz/training/resource/SpeakerResource.java`
 
 ### 5.2. Agregar el Emitter
 
@@ -290,10 +290,10 @@ public Uni<Response> create(Speaker newSpeaker) {
 Tu archivo `SpeakerResource.java` debería verse así:
 
 ```java
-package edu.utp.training.resource;
+package com.joedayz.training.resource;
 
-import edu.utp.training.event.SpeakerWasCreated;
-import edu.utp.training.model.Speaker;
+import com.joedayz.training.event.SpeakerWasCreated;
+import com.joedayz.training.model.Speaker;
 import io.quarkus.hibernate.reactive.panache.Panache;
 import io.smallrye.mutiny.Uni;
 import jakarta.ws.rs.*;
@@ -352,7 +352,7 @@ Modificaremos la clase `NewSpeakersProcessor` para consumir eventos `SpeakerWasC
 
 ### 6.1. Abrir NewSpeakersProcessor.java
 
-Abre el archivo: `src/main/java/com/utp/training/reactive/NewSpeakersProcessor.java`
+Abre el archivo: `src/main/java/com/joedayz/training/reactive/NewSpeakersProcessor.java`
 
 ### 6.2. Agregar los Emitters
 
@@ -371,10 +371,10 @@ Emitter<UpstreamMemberSignedUp> upstreamEmitter;
 Agrega las siguientes importaciones al inicio del archivo:
 
 ```java
-import edu.utp.training.event.EmployeeSignedUp;
-import edu.utp.training.event.SpeakerWasCreated;
-import edu.utp.training.event.UpstreamMemberSignedUp;
-import edu.utp.training.model.Affiliation;
+import com.joedayz.training.event.EmployeeSignedUp;
+import com.joedayz.training.event.SpeakerWasCreated;
+import com.joedayz.training.event.UpstreamMemberSignedUp;
+import com.joedayz.training.model.Affiliation;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
@@ -416,12 +416,12 @@ public CompletionStage<Void> sendEventNotifications(Message<SpeakerWasCreated> m
 Tu archivo `NewSpeakersProcessor.java` debería verse así:
 
 ```java
-package edu.utp.training.reactive;
+package com.joedayz.training.reactive;
 
-import edu.utp.training.event.EmployeeSignedUp;
-import edu.utp.training.event.SpeakerWasCreated;
-import edu.utp.training.event.UpstreamMemberSignedUp;
-import edu.utp.training.model.Affiliation;
+import com.joedayz.training.event.EmployeeSignedUp;
+import com.joedayz.training.event.SpeakerWasCreated;
+import com.joedayz.training.event.UpstreamMemberSignedUp;
+import com.joedayz.training.model.Affiliation;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
@@ -635,7 +635,7 @@ mvnw.cmd clean verify -Pnative
 
 ```properties
 # Usar imágenes públicas de Docker Hub
-quarkus.datasource.devservices.image-name=postgres:14.1
+quarkus.datasource.devservices.image-name=postgres:17
 ```
 
 No configures la imagen de Redpanda: Quarkus usa una por defecto. Para PostgreSQL, comenta la línea para usar la imagen por defecto:
@@ -647,7 +647,7 @@ No configures la imagen de Redpanda: Quarkus usa una por defecto. Para PostgreSQ
 ### Problema: Error de compilación relacionado con el deserializer
 
 **Solución:** Verifica que:
-1. La clase `SpeakerWasCreatedDeserializer` esté en el paquete correcto: `edu.utp.training.serde`
+1. La clase `SpeakerWasCreatedDeserializer` esté en el paquete correcto: `com.joedayz.training.serde`
 2. El nombre de la clase en `application.properties` coincida exactamente
 3. La clase extienda `ObjectMapperDeserializer<SpeakerWasCreated>`
 
@@ -680,7 +680,7 @@ docker run --name postgres-quarkus \
   -e POSTGRES_USER=quarkus \
   -e POSTGRES_DB=quarkus \
   -p 5432:5432 \
-  -d postgres:14.1
+  -d postgres:17
 ```
 
 **Podman:**
@@ -690,7 +690,7 @@ podman run --name postgres-quarkus \
   -e POSTGRES_USER=quarkus \
   -e POSTGRES_DB=quarkus \
   -p 5432:5432 \
-  -d postgres:14.1
+  -d postgres:17
 ```
 
 ### Kafka (Redpanda)

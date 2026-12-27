@@ -1,7 +1,7 @@
-# LAB 24: ASISTENTE DE HORARIOS UTP CON QUARKUS + AWS BEDROCK
+# LAB 24: ASISTENTE DE HORARIOS JOEDAYZ CON QUARKUS + AWS BEDROCK
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -14,7 +14,7 @@ El flujo es: el estudiante hace una pregunta → se consultan los horarios en H2
 
 ## Prerrequisitos
 
-- Java 21
+- Java 25
 - Maven 3.9+
 - Credenciales AWS configuradas (`~/.aws/credentials`) con acceso a **Amazon Bedrock** en la región `us-east-1`
 - Acceso habilitado al modelo **Anthropic Claude 3 Haiku** en la consola de AWS Bedrock
@@ -48,7 +48,7 @@ bedrock.model-id=anthropic.claude-3-haiku-20240307-v1:0
 
 ## 3. Implementar los finder methods en `Curso.java`
 
-Abre `src/main/java/edu/utp/quarkus/genai/model/Curso.java`.
+Abre `src/main/java/com/joedayz/quarkus/genai/model/Curso.java`.
 
 La entidad ya extiende `PanacheEntity`, lo que nos da acceso a métodos estáticos como `list()`, `find()`, `listAll()`, etc.
 
@@ -72,7 +72,7 @@ public static List<Curso> findByCicloAndDia(int ciclo, String dia) {
 
 ## 4. Implementar el método `ask()` en `BedrockService.java`
 
-Abre `src/main/java/edu/utp/quarkus/genai/service/BedrockService.java`.
+Abre `src/main/java/com/joedayz/quarkus/genai/service/BedrockService.java`.
 
 El servicio ya tiene inyectados el `BedrockRuntimeClient`, `ObjectMapper` y el `modelId`. Debes implementar el método `ask()` que:
 
@@ -129,9 +129,9 @@ public String ask(String question, String scheduleContext) {
 Agrega los imports necesarios:
 
 ```java
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import software.amazon.awssdk.core.SdkBytes;
 import software.amazon.awssdk.services.bedrockruntime.model.InvokeModelRequest;
 import software.amazon.awssdk.services.bedrockruntime.model.InvokeModelResponse;
@@ -144,7 +144,7 @@ import software.amazon.awssdk.services.bedrockruntime.model.InvokeModelResponse;
 
 ## 5. Agregar anotaciones JAX-RS al `ScheduleResource.java`
 
-Abre `src/main/java/edu/utp/quarkus/genai/resource/ScheduleResource.java`.
+Abre `src/main/java/com/joedayz/quarkus/genai/resource/ScheduleResource.java`.
 
 ### 5.1. Agrega los imports y anotaciones de clase
 

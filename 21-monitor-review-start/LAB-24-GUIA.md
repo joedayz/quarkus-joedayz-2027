@@ -1,7 +1,7 @@
 # LAB 24: QUARKUS MONITOR REVIEW
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 Abre el proyecto `21-monitor-review-start`.
 
@@ -56,7 +56,7 @@ En el microservicio sessions, agrega una métrica llamada `callsToGetSessions` p
 Cambia la configuración de logs en el microservicio sessions para entornos de desarrollo. Aplica la siguiente configuración al perfil de desarrollo:
 
 - No uses formato JSON para los logs. En su lugar, formatea los logs con el patrón: `%d %-5p %m - traceId=%X{traceId}, spanId=%X{spanId}%n`
-- El nivel de log debe ser DEBUG solo para las clases dentro del paquete `edu.utp.training`.
+- El nivel de log debe ser DEBUG solo para las clases dentro del paquete `com.joedayz.training`.
 
 ### 9. Detén los microservicios
 
@@ -126,6 +126,9 @@ quarkus.otel.traces.sampler.arg=1
 quarkus.log.console.format=%d{HH:mm:ss} %-5p traceId=%X{traceId}, spanId=%X{spanId}, parentId=%X{parentId}, sampled=%X{sampled} [%c{2.}] (%t) %s%e%n
 
 quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
+quarkus.otel.exporter.otlp.traces.protocol=grpc
+quarkus.otel.metrics.enabled=false
+quarkus.otel.logs.enabled=false
 ```
 
 #### f. Agrega a `sessions/src/main/resources/application.properties` las siguientes propiedades
@@ -135,6 +138,9 @@ quarkus.otel.service.name = sessions
 quarkus.otel.traces.sampler=traceidratio
 quarkus.otel.traces.sampler.arg=1
 quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
+quarkus.otel.exporter.otlp.traces.protocol=grpc
+quarkus.otel.metrics.enabled=false
+quarkus.otel.logs.enabled=false
 ```
 
 ### 4. Inspecciona las trazas en Jaeger UI
@@ -144,8 +150,8 @@ Recarga la página de sessions en el dashboard para generar nuevas trazas. Luego
 - Retorna al dashboard y recargar la página Sessions para generar trazas.
 - Ve a `http://localhost:16686` y abre la Jaeger UI
 - En la consola web de Jaeger, selecciona el servicio `sessions` del campo Service en el panel Search. Clic en Find Traces.
-- Clic las primeras sessions: `GET:edu.utp.training.SessionResource.getAllSessions` para ver los detalles de traza.
-- En la traza, verificar que el `GET:edu.utp.training.SpeakerResource.listAll` span está tomando varios segundos en atender el request.
+- Clic las primeras sessions: `GET:com.joedayz.training.SessionResource.getAllSessions` para ver los detalles de traza.
+- En la traza, verificar que el `GET:com.joedayz.training.SpeakerResource.listAll` span está tomando varios segundos en atender el request.
 
 ### 5. Aislar el método que está causando problemas de rendimiento
 
@@ -153,7 +159,7 @@ Modifica el servicio problemático agregando tracing a la clase que causa la len
 
 #### a. Agregar la anotación @WithSpan
 
-El `SpeakerResource#listAll` maneja todos los requests del GET /speaker endpoint del servicio speaker. Este método usa el `edu.utp.training.SpeakerFinder` bean, el cual obtiene los speakers de una base de datos. Agregar la anotación `@WithSpan` a esta clase.
+El `SpeakerResource#listAll` maneja todos los requests del GET /speaker endpoint del servicio speaker. Este método usa el `com.joedayz.training.SpeakerFinder` bean, el cual obtiene los speakers de una base de datos. Agregar la anotación `@WithSpan` a esta clase.
 
 ```java
 @WithSpan
@@ -198,7 +204,7 @@ public List<Speaker> all() {
 
 En el microservicio sessions, agrega una métrica llamada `callsToGetSessions` para contar el número de invocaciones recibidas por el endpoint GET /sessions. Luego, abre el Grafana UI que está disponible en `http://localhost:3000`, para revisar las métricas. Usa `admin` como username y password para log in a Grafana.
 
-- Abre el `edu.utp.training.SessionResource` y agrega el `@Counted` al método `getAllSessions`.
+- Abre el `com.joedayz.training.SessionResource` y agrega el `@Counted` al método `getAllSessions`.
 
 ```java
 @GET
@@ -219,15 +225,15 @@ public Collection<Session> getAllSessions() throws Exception {
 
 Cambia la configuración de logging en el microservicio sessions para entornos de desarrollo. Aplica la siguiente configuración al profile desarrollo.
 
-- No uses formatting JSON. En su lugar formatea los logs y habilita DEBUG solo para el paquete `edu.utp.training`.
+- No uses formatting JSON. En su lugar formatea los logs y habilita DEBUG solo para el paquete `com.joedayz.training`.
 
 Agrega a `sessions/src/main/resources/application.properties`:
 
 ```properties
 # Configure Dev Logging
-%dev.quarkus.log.console.json=false
+%dev.quarkus.log.console.json.enabled=false
 %dev.quarkus.log.console.format = %d %-5p %m - traceId=%X{traceId}, spanId=%X{spanId}%n
-%dev.quarkus.log.category."edu.utp.training".level = DEBUG
+%dev.quarkus.log.category."com.joedayz.training".level = DEBUG
 ```
 
 - Retorna al dashboard en el navegador y recarga la página Sessions.

@@ -1,7 +1,7 @@
 # LAB 3: QUARKUS REST
 
 **Autor:** José Díaz  
-**Github Repo:** https://github.com/joedayz/quarkus-utp-2026.git
+**Github Repo:** https://github.com/joedayz/quarkus-joedayz-2027.git
 
 ## Objetivo
 
@@ -36,7 +36,7 @@ El módulo `expense-client` contiene:
 
 ### 3.1. Abre la clase `ExpenseResource`
 
-Ubicada en: `expense-service/src/main/java/com/utp/training/ExpenseResource.java`
+Ubicada en: `expense-service/src/main/java/com/joedayz/training/ExpenseResource.java`
 
 ### 3.2. Agrega las anotaciones JAX-RS necesarias
 
@@ -108,7 +108,7 @@ public class ExpenseResource {
 
 ### 4.1. Abre la clase `ExpenseService`
 
-Ubicada en: `expense-service/src/main/java/com/utp/training/ExpenseService.java`
+Ubicada en: `expense-service/src/main/java/com/joedayz/training/ExpenseService.java`
 
 ### 4.2. Agrega la anotación `@ApplicationScoped`
 
@@ -237,7 +237,7 @@ Invoke-WebRequest -Uri http://localhost:8080/expenses -Method POST -Body $body -
 
 ### 7.1. Abre la interfaz `ExpenseServiceClient`
 
-Ubicada en: `expense-client/src/main/java/com/utp/training/client/ExpenseServiceClient.java`
+Ubicada en: `expense-client/src/main/java/com/joedayz/training/client/ExpenseServiceClient.java`
 
 ### 7.2. Agrega las anotaciones necesarias
 
@@ -249,7 +249,7 @@ public interface ExpenseServiceClient {
 
 ### 7.3. Abre la clase `ClientResource`
 
-Ubicada en: `expense-client/src/main/java/com/utp/training/service/ClientResource.java`
+Ubicada en: `expense-client/src/main/java/com/joedayz/training/service/ClientResource.java`
 
 ### 7.4. Inyecta el cliente REST
 
@@ -533,7 +533,7 @@ Usa el siguiente comando (ajusta la versión de la imagen si es necesario):
 
 ```bash
 podman run --rm --name expense-client -d \
-  -e QUARKUS_REST_CLIENT__COM_UTP_TRAINING_CLIENT_EXPENSESERVICECLIENT__URL="http://expense-service:8080" \
+  -e QUARKUS_REST_CLIENT__COM_JOEDAYZ_TRAINING_CLIENT_EXPENSESERVICECLIENT__URL="http://expense-service:8080" \
   -p 8090:8090 \
   --network expense-net \
   quay.io/expense-client:1.0.0-SNAPSHOT
@@ -543,7 +543,7 @@ podman run --rm --name expense-client -d \
 
 ```bash
 docker run --rm --name expense-client -d \
-  -e QUARKUS_REST_CLIENT__COM_UTP_TRAINING_CLIENT_EXPENSESERVICECLIENT__URL="http://expense-service:8080" \
+  -e QUARKUS_REST_CLIENT__COM_JOEDAYZ_TRAINING_CLIENT_EXPENSESERVICECLIENT__URL="http://expense-service:8080" \
   -p 8090:8090 \
   --network expense-net \
   quay.io/expense-client:1.0.0-SNAPSHOT

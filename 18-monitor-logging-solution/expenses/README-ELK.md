@@ -138,7 +138,7 @@ podman-compose down -v
 
 Los logs se generan en el siguiente formato:
 ```
-2024-01-23 10:22:32,005 DEBUG [edu.utp.training.expense.ExpensesResource] (executor-thread-0) Getting expense joel-2
+2024-01-23 10:22:32,005 DEBUG [com.joedayz.training.expense.ExpensesResource] (executor-thread-0) Getting expense joel-2
 ```
 
 Fluentd parsea este formato y extrae los siguientes campos:
