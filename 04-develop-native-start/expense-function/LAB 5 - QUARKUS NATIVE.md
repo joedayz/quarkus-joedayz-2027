@@ -31,7 +31,7 @@ Abre el archivo `expense-function/src/main/resources/application.properties`:
 
 ```properties
 quarkus.native.builder-image=quay.io/quarkus/ubi10-quarkus-mandrel-builder-image:jdk-25
-quarkus.jib.base-native-image=quay.io/quarkus/quarkus-micro-image:2.0
+quarkus.jib.base-native-image=quay.io/quarkus/ubi10-quarkus-micro-image:2.0
 
 quarkus.native.container-build=false
 quarkus.native.container-runtime = podman
@@ -114,7 +114,7 @@ Abre `expense-function/src/main/resources/application.properties` y actualiza la
 
 ```properties
 quarkus.native.builder-image=quay.io/quarkus/ubi10-quarkus-mandrel-builder-image:jdk-25
-quarkus.jib.base-native-image=quay.io/quarkus/quarkus-micro-image:2.0
+quarkus.jib.base-native-image=quay.io/quarkus/ubi10-quarkus-micro-image:2.0
 
 quarkus.native.container-build=true
 quarkus.native.container-runtime=podman
@@ -542,6 +542,32 @@ Notas:
 - La etiqueta es `1.0.0-SNAPSHOT`, no `latest`. Sin el nombre completo (`localhost/...:tag`) Podman busca en Docker Hub y falla con `manifest unknown`.
 - Si aparece `loading registries configuration ... toml`, revisa que `~/.config/containers/registries.conf` sea TOML válido (sin líneas sueltas).
 - Mac Intel genera `amd64` (compatible con AWS Lambda x86_64). En Apple Silicon sería `arm64`.
+
+## Solución de problemas
+
+### `Failed to get GraalVM version` con Podman 6
+
+Si en el log aparece también `conflicts with other mappings: invalid mappings specified`, tu versión de Podman no acepta la forma en que Quarkus inicia el contenedor. Separa el proceso en dos pasos: primero genera las fuentes y después ejecuta el compilador.
+
+```bash
+./mvnw clean package -Dnative -Dquarkus.native.sources-only=true -Dquarkus.container-image.build=false
+
+podman run --rm --user 0 \
+  -v "$(pwd)/target/native-sources:/work" -w /work \
+  quay.io/quarkus/ubi10-quarkus-mandrel-builder-image:jdk-25 @native-image.args
+
+cp target/native-sources/*-runner target/
+```
+
+A partir de aquí, continúa con la creación de la imagen de contenedor.
+
+### `Out of date version of GraalVM or Mandrel detected`
+
+Ocurre al compilar sin contenedor. Quarkus 4.0.2.1 pide GraalVM o Mandrel **25.0.4** o superior. Actualízalo o usa `-Dquarkus.native.container-build=true`.
+
+### `cannot execute binary file` en macOS o Windows
+
+El ejecutable creado en un contenedor es para Linux. Ejecútalo dentro de una imagen de contenedor, no directamente en tu equipo.
 
 ## Resumen
 
